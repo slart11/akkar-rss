@@ -4457,7 +4457,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                 username: 'peter',
                 password: '',
                 voice: 'kvinne',
-                steps: 8,
+                steps: 10,
                 speed: 1.0,
                 waitForFull: false,
             };
@@ -4465,7 +4465,13 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
             const [ttsSettings, setTtsSettings] = useState(() => {
                 try {
                     const saved = JSON.parse(localStorage.getItem('akkar_tts_settings') || '{}');
-                    return { ...DEFAULT_TTS_SETTINGS, ...saved, voice: 'kvinne' };
+                    const next = { ...DEFAULT_TTS_SETTINGS, ...saved, voice: 'kvinne' };
+                    if (!localStorage.getItem('akkar_tts_steps10_v1')) {
+                        next.steps = 10;
+                        localStorage.setItem('akkar_tts_steps10_v1', '1');
+                        localStorage.setItem('akkar_tts_settings', JSON.stringify(next));
+                    }
+                    return next;
                 } catch {
                     return DEFAULT_TTS_SETTINGS;
                 }
@@ -5252,7 +5258,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                             voice,
                             force_voice: Boolean(overrideVoice),
                             pace: 'normal',
-                            steps: cfg.steps || 8,
+                            steps: cfg.steps || 10,
                         }),
                         signal: controller.signal,
                     });
