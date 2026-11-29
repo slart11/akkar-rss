@@ -2923,8 +2923,70 @@ const [focusedArticleIndex, setFocusedArticleIndex] = useState(-1);
                     return;
                 }
 
+                let feedsToFetch = allFeeds;
+                let fetchedAll = [];
+
+                // Ved oppstart hentes ferdig forhåndsinnlastet RSS-pakke fra Mac Mini i ett kall (~100 ms),
+                // slik at nye artikler er klare øyeblikkelig uten å vente på 30+ enkeltfeeder.
+                if (initial) {
+                    try {
+                        const cfg = ttsSettingsRef.current;
+                        const base = (cfg.serverUrl || '').replace(/\/+$/, '');
+                        if (base) {
+                            const ctrl = new AbortController();
+                            const tId = setTimeout(() => ctrl.abort(), 3500);
+                            try {
+                                const res = await fetch(`${base}/api/rss/bundle`, {
+                                    method: 'POST',
+                                    headers: {
+                                        'Content-Type': 'application/json',
+                                        ...getTtsHeaders(cfg),
+                                    },
+                                    body: JSON.stringify({
+                                        feeds: allFeeds.map(f => ({ id: f.id, title: f.title, url: f.url })),
+                                    }),
+                                    signal: ctrl.signal,
+                                });
+                                if (res.ok) {
+                                    const data = await res.json();
+                                    const bundleItems = Array.isArray(data?.articles) ? data.articles : [];
+                                    if (bundleItems.length > 0) {
+                                        const coveredFeedIds = new Set();
+                                        const mapped = bundleItems
+                                            .filter(it => it?.url && it?.feedId)
+                                            .map(it => {
+                                                coveredFeedIds.add(it.feedId);
+                                                return {
+                                                    id: stableArticleId(it.feedId, it.url),
+                                                    feedId: it.feedId,
+                                                    feedTitle: it.feedTitle || '',
+                                                    title: it.title || 'Uten tittel',
+                                                    summary: cleanRssSummary(it.summary || it.title || ''),
+                                                    content: it.summary || it.title || '',
+                                                    url: it.url,
+                                                    author: it.author || it.feedTitle || '',
+                                                    pubDate: it.pubDate || new Date().toISOString(),
+                                                    imageUrl: it.imageUrl || APP_LOGO,
+                                                    read: false,
+                                                    starred: false,
+                                                };
+                                            });
+                                        if (mapped.length > 0) {
+                                            setArticles(prev => mergeAndPruneArticles(prev, mapped));
+                                            fetchedAll.push(...mapped);
+                                            feedsToFetch = allFeeds.filter(f => !coveredFeedIds.has(f.id));
+                                        }
+                                    }
+                                }
+                            } finally {
+                                clearTimeout(tId);
+                            }
+                        }
+                    } catch {}
+                }
+
                 const results = await Promise.allSettled(
-                    allFeeds.map(feed =>
+                    feedsToFetch.map(feed =>
                         fetchFeedArticles(
                             feed.url,
                             feed.id,
@@ -2935,7 +2997,6 @@ const [focusedArticleIndex, setFocusedArticleIndex] = useState(-1);
                     )
                 );
 
-                let fetchedAll = [];
                 results.forEach(result => {
                     if (
                         result.status === 'fulfilled' &&
@@ -5438,10 +5499,10 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
             const applyPullTransforms = (distance, animate = false, refreshing = false) => {
                 const clamped = Math.max(0, Math.min(PULL_REFRESH_MAX, distance));
                 const progress = Math.min(1, clamped / PULL_TRIGGER_THRESHOLD);
-                const pillY = refreshing ? 14 : (-28 + clamped * 0.56);
+                const pillY = refreshing ? 10 : (-28 + clamped * 0.56);
                 const pillScale = refreshing ? 1 : (0.86 + 0.14 * progress);
                 const pillOpacity = refreshing ? 1 : Math.min(1, clamped / 24);
-                const listY = refreshing ? 0 : Math.round(clamped * 0.52);
+                const listY = refreshing ? 56 : Math.round(clamped * 0.52);
                 const spring = 'transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease';
 
                 if (pullIndicatorRef.current) {
