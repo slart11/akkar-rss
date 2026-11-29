@@ -5518,9 +5518,14 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                     pullContentRef.current.style.transform = `translate3d(0, ${listY}px, 0)`;
                 }
 
-                if (pullIconRef.current && !refreshing) {
-                    pullIconRef.current.style.transition = animate ? 'transform 220ms ease-out' : 'none';
-                    pullIconRef.current.style.transform = `rotate(${Math.round(progress * 300)}deg)`;
+                if (pullIconRef.current) {
+                    if (refreshing) {
+                        pullIconRef.current.style.transition = '';
+                        pullIconRef.current.style.transform = '';
+                    } else {
+                        pullIconRef.current.style.transition = animate ? 'transform 220ms ease-out' : 'none';
+                        pullIconRef.current.style.transform = `rotate(${Math.round(progress * 300)}deg)`;
+                    }
                 }
             };
 
