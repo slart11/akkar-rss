@@ -860,6 +860,7 @@
                 name: 'Løse strømmer',
                 feeds: [
                     { id: 'feed-brark-utvalg', title: 'BRaRK', url: 'https://tts.autobot.no/api/brark.rss', icon: 'rss' },
+                    { id: 'feed-adresseavisen-eleseus', title: 'Adresseavisen (Utvalg)', url: 'https://slart11.github.io/akkar-rss/adresseavisen-eleseus.rss', icon: 'rss' },
                     { id: 'feed-ino-tu', title: 'TU.no', url: 'https://www.tu.no/rss/', icon: 'rss' },
                     { id: 'feed-ino-ars', title: 'Ars Technica', url: 'https://feeds.arstechnica.com/arstechnica/index', icon: 'rss' },
                     { id: 'feed-ino-minerva', title: 'Minerva', url: 'https://www.minerva.no/?lab_viewport=rss', icon: 'rss' }
@@ -1846,6 +1847,20 @@
                                     changed = true;
                                 }
                                 localStorage.setItem('akkar_brark_feed_20261201_added', '1');
+                            }
+                            if (!localStorage.getItem('akkar_adressa_feed_20261201_added')) {
+                                const hasAdressaFeed = nextFolders.some(f =>
+                                    (f.feeds || []).some(feed => (feed.url || '').toLowerCase().includes('adresseavisen-eleseus.rss'))
+                                );
+                                if (!hasAdressaFeed) {
+                                    const adressaFeed = { id: 'feed-adresseavisen-eleseus', title: 'Adresseavisen (Utvalg)', url: 'https://slart11.github.io/akkar-rss/adresseavisen-eleseus.rss', icon: 'rss' };
+                                    const hasUngrouped = nextFolders.some(f => f.id === UNGROUPED_FOLDER_ID);
+                                    nextFolders = hasUngrouped
+                                        ? nextFolders.map(f => f.id === UNGROUPED_FOLDER_ID ? { ...f, feeds: [adressaFeed, ...(f.feeds || [])] } : f)
+                                        : [{ id: UNGROUPED_FOLDER_ID, name: 'Løse strømmer', feeds: [adressaFeed] }, ...nextFolders];
+                                    changed = true;
+                                }
+                                localStorage.setItem('akkar_adressa_feed_20261201_added', '1');
                             }
                             if (changed) {
                                 localStorage.setItem('akkar_folders_v3', JSON.stringify(nextFolders));
