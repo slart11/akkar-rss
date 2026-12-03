@@ -1948,9 +1948,9 @@
             };
 
             // UI State
-            const [activeFilter, setActiveFilter] = useState(() => {
-                const regularFolders = folders.filter(folder => folder.id !== UNGROUPED_FOLDER_ID);
-                const ungroupedFeeds = folders.find(folder => folder.id === UNGROUPED_FOLDER_ID)?.feeds || [];
+            const findTopmostSidebarFeed = (folderList, articleList, preferWithArticles = true) => {
+                const regularFolders = folderList.filter(folder => folder.id !== UNGROUPED_FOLDER_ID);
+                const ungroupedFeeds = folderList.find(folder => folder.id === UNGROUPED_FOLDER_ID)?.feeds || [];
                 const maxSlot = regularFolders.length;
                 const getSlotFeeds = (slot) => ungroupedFeeds.filter(feed => {
                     const raw = Number(feed.sidebarSlot);
@@ -1960,26 +1960,59 @@
                     return normalized === slot;
                 });
 
-                let topFeed = null;
+                const feedIdsWithArticles = preferWithArticles
+                    ? new Set((articleList || []).map(a => a.feedId).filter(Boolean))
+                    : null;
+
+                let firstFeedOverall = null;
                 for (let slot = 0; slot <= regularFolders.length; slot++) {
-                    const slotFeed = getSlotFeeds(slot)[0];
-                    if (slotFeed) {
-                        topFeed = slotFeed;
-                        break;
+                    for (const slotFeed of getSlotFeeds(slot)) {
+                        if (!firstFeedOverall) firstFeedOverall = slotFeed;
+                        if (!feedIdsWithArticles || feedIdsWithArticles.has(slotFeed.id)) {
+                            return { feed: slotFeed, hasArticles: !feedIdsWithArticles || feedIdsWithArticles.has(slotFeed.id) };
+                        }
                     }
                     if (slot < regularFolders.length) {
-                        const folderFeed = (regularFolders[slot]?.feeds || [])[0];
-                        if (folderFeed) {
-                            topFeed = folderFeed;
-                            break;
+                        for (const folderFeed of (regularFolders[slot]?.feeds || [])) {
+                            if (!firstFeedOverall) firstFeedOverall = folderFeed;
+                            if (!feedIdsWithArticles || feedIdsWithArticles.has(folderFeed.id)) {
+                                return { feed: folderFeed, hasArticles: !feedIdsWithArticles || feedIdsWithArticles.has(folderFeed.id) };
+                            }
                         }
                     }
                 }
 
+                return { feed: firstFeedOverall, hasArticles: false };
+            };
+
+            const initialTopFeedResult = findTopmostSidebarFeed(folders, articles, true);
+            const startupAutoFeedResolvedRef = useRef(initialTopFeedResult.hasArticles);
+
+            const [activeFilter, setActiveFilter] = useState(() => {
+                const topFeed = initialTopFeedResult.feed;
                 return topFeed
                     ? { type: 'feed', id: topFeed.id, name: topFeed.title }
                     : { type: 'feed', id: null, name: 'Ingen strøm' };
             });
+
+            useEffect(() => {
+                if (startupAutoFeedResolvedRef.current) return;
+                if (activeFilter.type !== 'feed') {
+                    startupAutoFeedResolvedRef.current = true;
+                    return;
+                }
+                if (activeFilter.id && articles.some(a => a.feedId === activeFilter.id)) {
+                    startupAutoFeedResolvedRef.current = true;
+                    return;
+                }
+                const { feed, hasArticles } = findTopmostSidebarFeed(folders, articles, true);
+                if (hasArticles && feed) {
+                    startupAutoFeedResolvedRef.current = true;
+                    if (feed.id !== activeFilter.id) {
+                        setActiveFilter({ type: 'feed', id: feed.id, name: feed.title });
+                    }
+                }
+            }, [articles, folders, activeFilter.type, activeFilter.id]);
             const [searchQuery, setSearchQuery] = useState('');
             // Brukes nå som åpen/lukket tilstand for Lagret-panelet.
             const [showReadLaterOnly, setShowReadLaterOnly] = useState(false);
