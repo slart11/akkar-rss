@@ -2491,14 +2491,7 @@ const [focusedArticleIndex, setFocusedArticleIndex] = useState(-1);
 
             const persistUiState = () => {
                 try {
-                    const currentFilter = activeFilterRef.current;
                     localStorage.setItem('akkar_ui_state', JSON.stringify({
-                        activeFilter: currentFilter
-                            ? {
-                                type: currentFilter.type,
-                                id: currentFilter.id
-                            }
-                            : null,
                         savedPanelHideRead: !!savedPanelHideReadRef.current,
                         scrollPositions: scrollPositionsRef.current || {}
                     }));
@@ -2509,7 +2502,7 @@ const [focusedArticleIndex, setFocusedArticleIndex] = useState(-1);
 
             useEffect(() => {
                 persistUiState();
-            }, [activeFilter.type, activeFilter.id, savedPanelHideRead]);
+            }, [savedPanelHideRead]);
 
 
             const persistArticlesNow = async (list) => {
@@ -2946,7 +2939,20 @@ const [focusedArticleIndex, setFocusedArticleIndex] = useState(-1);
             const activePendingArticles = getPendingForActiveStream(pendingArticles);
 
             const loadPendingArticles = () => {
-                const toLoad = getPendingForActiveStream();
+                const cur = activeFilterRef.current;
+                if (!cur?.id) return;
+
+                let activeFeedIds = null;
+                if (cur.type === 'folder') {
+                    const folder = foldersRef.current.find(f => f.id === cur.id);
+                    activeFeedIds = new Set((folder?.feeds || []).map(feed => feed.id));
+                } else {
+                    activeFeedIds = new Set([cur.id]);
+                }
+
+                const toLoad = pendingArticlesRef.current.filter(
+                    article => activeFeedIds.has(article.feedId)
+                );
                 if (!toLoad.length) return;
 
                 const loadUrls = new Set(toLoad.map(article => article.url));
@@ -2972,11 +2978,11 @@ const [focusedArticleIndex, setFocusedArticleIndex] = useState(-1);
             }, [activeFilter.type, activeFilter.id]);
 
             const refreshAllFeeds = async (silent = false, initial = false) => {
-                if (refreshInFlight.current) return;
                 if (!silent && !initial && getPendingForActiveStream().length > 0) {
                     loadPendingArticles();
                     return;
                 }
+                if (refreshInFlight.current) return;
                 refreshInFlight.current = true;
 
                 // Ved første oppstart skal oppdateringen skje helt i bakgrunnen:
@@ -3188,13 +3194,13 @@ const [focusedArticleIndex, setFocusedArticleIndex] = useState(-1);
             };
 
             const refreshActiveFeed = async () => {
-                if (refreshInFlight.current) return;
                 if (activeFilter.type !== 'feed' || !activeFilter.id) return;
 
                 if (getPendingForActiveStream().length > 0) {
                     loadPendingArticles();
                     return;
                 }
+                if (refreshInFlight.current) return;
 
                 const activeFeed = foldersRef.current
                     .flatMap(folder => folder.feeds || [])
@@ -4855,6 +4861,13 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                 isShortcutsOpen,
                 ttsSettingsOpen,
                 ttsExpanded: ttsState.expanded,
+                isWordFilterOpen,
+                isFilteredArticlesOpen,
+                isSizeMenuOpen,
+                feedInfoDialog,
+                moveFeedDialog,
+                renameDialog,
+                contextMenu,
             };
 
             useEffect(() => {
@@ -4884,6 +4897,41 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                     if (window.innerWidth >= 1024) return;
 
                     const st = mobileBackStateRef.current;
+                    if (st.contextMenu) {
+                        setContextMenu(null);
+                        pushUserActivatedGuard();
+                        return;
+                    }
+                    if (st.renameDialog) {
+                        setRenameDialog(null);
+                        pushUserActivatedGuard();
+                        return;
+                    }
+                    if (st.moveFeedDialog) {
+                        setMoveFeedDialog(null);
+                        pushUserActivatedGuard();
+                        return;
+                    }
+                    if (st.feedInfoDialog) {
+                        setFeedInfoDialog(null);
+                        pushUserActivatedGuard();
+                        return;
+                    }
+                    if (st.isFilteredArticlesOpen) {
+                        setIsFilteredArticlesOpen(false);
+                        pushUserActivatedGuard();
+                        return;
+                    }
+                    if (st.isWordFilterOpen) {
+                        setIsWordFilterOpen(false);
+                        pushUserActivatedGuard();
+                        return;
+                    }
+                    if (st.isSizeMenuOpen) {
+                        setIsSizeMenuOpen(false);
+                        pushUserActivatedGuard();
+                        return;
+                    }
                     if (st.ttsSettingsOpen) {
                         setTtsSettingsOpen(false);
                         pushUserActivatedGuard();
@@ -5647,8 +5695,6 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
             };
 
             const startPullRefresh = async () => {
-                if (refreshInFlight.current || isRefreshing) return;
-
                 if (getPendingForActiveStream().length > 0) {
                     loadPendingArticles();
                     pullReadyRef.current = false;
@@ -5659,6 +5705,8 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                     applyPullTransforms(0, true, false);
                     return;
                 }
+
+                if (refreshInFlight.current || isRefreshing) return;
 
                 pullReadyRef.current = false;
                 pullActive.current = false;
