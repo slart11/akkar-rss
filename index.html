@@ -3011,15 +3011,33 @@ const [focusedArticleIndex, setFocusedArticleIndex] = useState(-1);
             }, [activeFilter.type, activeFilter.id]);
 
             const preloadedImageUrlsRef = useRef(new Set());
-            const preloadArticleImages = (items, maxCount = 24) => {
+            const preloadQueueTimerRef = useRef(null);
+            const preloadArticleImages = (items, maxCount = Infinity) => {
                 if (!Array.isArray(items) || items.length === 0) return;
                 if (typeof navigator !== 'undefined' && navigator.connection?.saveData) return;
 
                 const cache = preloadedImageUrlsRef.current;
-                let count = 0;
+                const cur = activeFilterRef.current;
+                let activeFeedIds = null;
+                if (cur?.id) {
+                    if (cur.type === 'folder') {
+                        const fld = foldersRef.current.find(f => f.id === cur.id);
+                        activeFeedIds = new Set((fld?.feeds || []).map(f => f.id));
+                    } else if (cur.type === 'feed') {
+                        activeFeedIds = new Set([cur.id]);
+                    }
+                }
 
-                for (const article of items) {
-                    if (count >= maxCount) break;
+                const prioritized = activeFeedIds
+                    ? [
+                        ...items.filter(a => activeFeedIds.has(a?.feedId)),
+                        ...items.filter(a => !activeFeedIds.has(a?.feedId))
+                    ]
+                    : items;
+
+                const urlsToLoad = [];
+                for (const article of prioritized) {
+                    if (urlsToLoad.length >= maxCount) break;
                     const url = String(article?.imageUrl || '').trim();
                     if (
                         !url ||
@@ -3031,20 +3049,46 @@ const [focusedArticleIndex, setFocusedArticleIndex] = useState(-1);
                         continue;
                     }
 
-                    if (cache.size >= 500) {
+                    if (cache.size >= 2000) {
                         const oldest = cache.values().next().value;
                         if (oldest) cache.delete(oldest);
                     }
                     cache.add(url);
-                    count++;
+                    urlsToLoad.push(url);
+                }
 
+                if (urlsToLoad.length === 0) return;
+
+                const loadUrl = (url) => {
                     try {
                         const img = new Image();
                         img.decoding = 'async';
                         img.src = url;
                     } catch {}
+                };
+
+                const IMMEDIATE_BATCH = 20;
+                const CHUNK_SIZE = 15;
+                urlsToLoad.slice(0, IMMEDIATE_BATCH).forEach(loadUrl);
+
+                if (urlsToLoad.length > IMMEDIATE_BATCH) {
+                    let offset = IMMEDIATE_BATCH;
+                    const scheduleNextBatch = () => {
+                        if (offset >= urlsToLoad.length) return;
+                        preloadQueueTimerRef.current = setTimeout(() => {
+                            const chunk = urlsToLoad.slice(offset, offset + CHUNK_SIZE);
+                            offset += CHUNK_SIZE;
+                            chunk.forEach(loadUrl);
+                            scheduleNextBatch();
+                        }, 100);
+                    };
+                    scheduleNextBatch();
                 }
             };
+
+            useEffect(() => {
+                preloadArticleImages(articles);
+            }, [articles]);
 
             const refreshAllFeeds = async (silent = false, initial = false) => {
                 if (!silent && !initial && getPendingForActiveStream().length > 0) {
