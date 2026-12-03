@@ -2977,6 +2977,42 @@ const [focusedArticleIndex, setFocusedArticleIndex] = useState(-1);
                 setArticles(prev => mergeAndPruneArticles(prev, toMerge));
             }, [activeFilter.type, activeFilter.id]);
 
+            const preloadedImageUrlsRef = useRef(new Set());
+            const preloadArticleImages = (items, maxCount = 24) => {
+                if (!Array.isArray(items) || items.length === 0) return;
+                if (typeof navigator !== 'undefined' && navigator.connection?.saveData) return;
+
+                const cache = preloadedImageUrlsRef.current;
+                let count = 0;
+
+                for (const article of items) {
+                    if (count >= maxCount) break;
+                    const url = String(article?.imageUrl || '').trim();
+                    if (
+                        !url ||
+                        url === APP_LOGO ||
+                        url.includes('placehold.co') ||
+                        (!url.startsWith('http://') && !url.startsWith('https://') && !url.startsWith('/')) ||
+                        cache.has(url)
+                    ) {
+                        continue;
+                    }
+
+                    if (cache.size >= 500) {
+                        const oldest = cache.values().next().value;
+                        if (oldest) cache.delete(oldest);
+                    }
+                    cache.add(url);
+                    count++;
+
+                    try {
+                        const img = new Image();
+                        img.decoding = 'async';
+                        img.src = url;
+                    } catch {}
+                }
+            };
+
             const refreshAllFeeds = async (silent = false, initial = false) => {
                 if (!silent && !initial && getPendingForActiveStream().length > 0) {
                     loadPendingArticles();
@@ -3144,6 +3180,8 @@ const [focusedArticleIndex, setFocusedArticleIndex] = useState(-1);
                         if (forOtherStreams.length > 0) {
                             setArticles(prev => mergeAndPruneArticles(prev, forOtherStreams));
                         }
+
+                        preloadArticleImages([...forActiveStream, ...forOtherStreams]);
 
                         if (forActiveStream.length > 0) {
                             const nextPending = [
