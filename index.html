@@ -1948,38 +1948,37 @@
             };
 
             // UI State
-            const firstFolder = folders.find(folder => folder.id !== UNGROUPED_FOLDER_ID) || null;
-            const firstFeed = folders.flatMap(folder => folder.feeds || [])[0] || null;
             const [activeFilter, setActiveFilter] = useState(() => {
-                try {
-                    const savedUi = JSON.parse(localStorage.getItem('akkar_ui_state') || '{}');
-                    const savedFilter = savedUi?.activeFilter;
+                const regularFolders = folders.filter(folder => folder.id !== UNGROUPED_FOLDER_ID);
+                const ungroupedFeeds = folders.find(folder => folder.id === UNGROUPED_FOLDER_ID)?.feeds || [];
+                const maxSlot = regularFolders.length;
+                const getSlotFeeds = (slot) => ungroupedFeeds.filter(feed => {
+                    const raw = Number(feed.sidebarSlot);
+                    const normalized = Number.isFinite(raw)
+                        ? Math.max(0, Math.min(Math.round(raw), maxSlot))
+                        : 0;
+                    return normalized === slot;
+                });
 
-                    if (savedFilter?.type === 'folder' && savedFilter.id) {
-                        const folder = folders.find(item => item.id === savedFilter.id);
-                        if (folder) {
-                            return { type: 'folder', id: folder.id, name: folder.name };
+                let topFeed = null;
+                for (let slot = 0; slot <= regularFolders.length; slot++) {
+                    const slotFeed = getSlotFeeds(slot)[0];
+                    if (slotFeed) {
+                        topFeed = slotFeed;
+                        break;
+                    }
+                    if (slot < regularFolders.length) {
+                        const folderFeed = (regularFolders[slot]?.feeds || [])[0];
+                        if (folderFeed) {
+                            topFeed = folderFeed;
+                            break;
                         }
                     }
-
-                    if (savedFilter?.type === 'feed' && savedFilter.id) {
-                        const feed = folders
-                            .flatMap(folder => folder.feeds || [])
-                            .find(item => item.id === savedFilter.id);
-
-                        if (feed) {
-                            return { type: 'feed', id: feed.id, name: feed.title };
-                        }
-                    }
-                } catch (e) {
-                    console.warn('Kunne ikke lese lagret UI-tilstand:', e);
                 }
 
-                return firstFolder
-                    ? { type: 'folder', id: firstFolder.id, name: firstFolder.name }
-                    : (firstFeed
-                        ? { type: 'feed', id: firstFeed.id, name: firstFeed.title }
-                        : { type: 'feed', id: null, name: 'Ingen strøm' });
+                return topFeed
+                    ? { type: 'feed', id: topFeed.id, name: topFeed.title }
+                    : { type: 'feed', id: null, name: 'Ingen strøm' };
             });
             const [searchQuery, setSearchQuery] = useState('');
             // Brukes nå som åpen/lukket tilstand for Lagret-panelet.
@@ -2137,6 +2136,8 @@ const [focusedArticleIndex, setFocusedArticleIndex] = useState(-1);
                 try { return JSON.parse(localStorage.getItem('akkar_blocked_words') || '[]'); }
                 catch { return []; }
             });
+            const blockedWordsRef = useRef(blockedWords);
+            blockedWordsRef.current = blockedWords;
             const [blockedWordInput, setBlockedWordInput] = useState('');
             const [feedHealth, setFeedHealth] = useState(() => {
                 try {
@@ -2147,14 +2148,7 @@ const [focusedArticleIndex, setFocusedArticleIndex] = useState(-1);
                 }
             });
             const [isRefreshing, setIsRefreshing] = useState(false);
-            const [pendingArticles, setPendingArticles] = useState(() => {
-                try {
-                    const saved = JSON.parse(localStorage.getItem('akkar_pending_articles') || '[]');
-                    return Array.isArray(saved) ? saved : [];
-                } catch {
-                    return [];
-                }
-            });
+            const [pendingArticles, setPendingArticles] = useState([]);
             const articlesRef = useRef(articles);
             const pendingArticlesRef = useRef(pendingArticles);
             const [toastMessage, setToastMessage] = useState(null);
@@ -2448,6 +2442,8 @@ const [focusedArticleIndex, setFocusedArticleIndex] = useState(-1);
                     ...defaultStreamSettings,
                     ...globalStreamSettings
                 };
+            const activeStreamSettingsRef = useRef(activeStreamSettings);
+            activeStreamSettingsRef.current = activeStreamSettings;
 
             const updateActiveStreamSettings = (patch) => {
                 // Egne feed-/mappeinnstillinger vinner. En feed uten egne
@@ -2603,6 +2599,12 @@ const [focusedArticleIndex, setFocusedArticleIndex] = useState(-1);
                 let cancelled = false;
 
                 const hydrateLargeLocalData = async () => {
+                    let legacyPending = [];
+                    try {
+                        const parsed = JSON.parse(localStorage.getItem('akkar_pending_articles') || '[]');
+                        if (Array.isArray(parsed)) legacyPending = parsed;
+                    } catch {}
+
                     try {
                         const [storedArticles, storedPending] = await Promise.all([
                             readAkkarDbValue('articles'),
@@ -2643,37 +2645,21 @@ const [focusedArticleIndex, setFocusedArticleIndex] = useState(-1);
                             await writeAkkarDbValue('articles', legacyArticles);
                         }
 
-                        if (Array.isArray(storedPending)) {
-                            const hydratedPending = storedPending.map(article => ({
+                        const combinedPending = [
+                            ...(Array.isArray(storedPending) ? storedPending : []),
+                            ...legacyPending
+                        ];
+                        if (combinedPending.length > 0) {
+                            const hydratedPending = combinedPending.map(article => ({
                                 ...article,
                                 summary: cleanRssSummary(article.summary || article.content || '')
                             }));
-
-                            setPendingArticles(current => {
-                                const combined = [...current, ...hydratedPending];
-                                const seen = new Set();
-
-                                const next = combined
-                                    .filter(article => {
-                                        if (!article.url || seen.has(article.url)) return false;
-                                        seen.add(article.url);
-                                        return true;
-                                    })
-                                    .sort((a, b) =>
-                                        (new Date(b.pubDate).getTime() || 0) -
-                                        (new Date(a.pubDate).getTime() || 0)
-                                    );
-
-                                pendingArticlesRef.current = next;
-                                return next;
-                            });
-                        } else {
-                            const legacyPending = pendingArticlesRef.current.map(article => ({
-                                ...article,
-                                content: article.summary || article.title || ''
-                            }));
-                            await writeAkkarDbValue('pendingArticles', legacyPending);
+                            setArticles(current => mergeAndPruneArticles(current, hydratedPending));
                         }
+
+                        pendingArticlesRef.current = [];
+                        setPendingArticles([]);
+                        await writeAkkarDbValue('pendingArticles', []);
 
                         // Migreringen er ferdig. Store datasett trenger ikke lenger
                         // ligge dobbelt i localStorage.
@@ -2682,6 +2668,18 @@ const [focusedArticleIndex, setFocusedArticleIndex] = useState(-1);
                         localStorage.removeItem('akkar_pending_articles');
                     } catch (e) {
                         console.warn('IndexedDB er ikke tilgjengelig. Bruker localStorage-fallback:', e);
+                        if (!cancelled && legacyPending.length > 0) {
+                            const hydratedPending = legacyPending.map(article => ({
+                                ...article,
+                                summary: cleanRssSummary(article.summary || article.content || '')
+                            }));
+                            setArticles(current => mergeAndPruneArticles(current, hydratedPending));
+                            pendingArticlesRef.current = [];
+                            setPendingArticles([]);
+                            try {
+                                localStorage.removeItem('akkar_pending_articles');
+                            } catch {}
+                        }
                     } finally {
                         if (!cancelled) {
                             setArticles(current =>
@@ -2900,16 +2898,49 @@ const [focusedArticleIndex, setFocusedArticleIndex] = useState(-1);
                     );
             };
 
-            const getPendingForActiveStream = (pending = pendingArticlesRef.current) => {
-                if (!activeFilter.id) return [];
+            const isArticleVisibleInActiveStream = (article) => {
+                if (!article) return false;
+                const settings = activeStreamSettingsRef.current || {};
 
-                if (activeFilter.type === 'folder') {
-                    const folder = foldersRef.current.find(f => f.id === activeFilter.id);
-                    const feedIds = new Set((folder?.feeds || []).map(feed => feed.id));
-                    return pending.filter(article => feedIds.has(article.feedId));
+                if (settings.hideRead) {
+                    const isRead = Boolean(
+                        article.read || (article.url && readUrlsRef.current?.[article.url])
+                    );
+                    if (isRead) return false;
                 }
 
-                return pending.filter(article => article.feedId === activeFilter.id);
+                if (settings.requireImage) {
+                    const imageUrl = String(article.imageUrl || '').trim();
+                    const hasRealImage =
+                        !!imageUrl &&
+                        imageUrl !== APP_LOGO &&
+                        !imageUrl.includes('placehold.co');
+                    if (!hasRealImage) return false;
+                }
+
+                const activeBlockedWords = blockedWordsRef.current || [];
+                if (activeBlockedWords.length > 0 && articleMatchesBlockedWords(article, activeBlockedWords)) {
+                    return false;
+                }
+
+                return true;
+            };
+
+            const getPendingForActiveStream = (pending = pendingArticlesRef.current) => {
+                const cur = activeFilterRef.current;
+                if (!cur?.id) return [];
+
+                if (cur.type === 'folder') {
+                    const folder = foldersRef.current.find(f => f.id === cur.id);
+                    const feedIds = new Set((folder?.feeds || []).map(feed => feed.id));
+                    return pending.filter(article =>
+                        feedIds.has(article.feedId) && isArticleVisibleInActiveStream(article)
+                    );
+                }
+
+                return pending.filter(article =>
+                    article.feedId === cur.id && isArticleVisibleInActiveStream(article)
+                );
             };
 
             const activePendingArticles = getPendingForActiveStream(pendingArticles);
@@ -2942,6 +2973,10 @@ const [focusedArticleIndex, setFocusedArticleIndex] = useState(-1);
 
             const refreshAllFeeds = async (silent = false, initial = false) => {
                 if (refreshInFlight.current) return;
+                if (!silent && !initial && getPendingForActiveStream().length > 0) {
+                    loadPendingArticles();
+                    return;
+                }
                 refreshInFlight.current = true;
 
                 // Ved første oppstart skal oppdateringen skje helt i bakgrunnen:
@@ -3089,7 +3124,11 @@ const [focusedArticleIndex, setFocusedArticleIndex] = useState(-1);
                         const forActiveStream = [];
                         const forOtherStreams = [];
                         newArticles.forEach(article => {
-                            if (activeFeedIds && activeFeedIds.has(article.feedId)) {
+                            if (
+                                activeFeedIds &&
+                                activeFeedIds.has(article.feedId) &&
+                                isArticleVisibleInActiveStream(article)
+                            ) {
                                 forActiveStream.push(article);
                             } else {
                                 forOtherStreams.push(article);
@@ -3151,6 +3190,11 @@ const [focusedArticleIndex, setFocusedArticleIndex] = useState(-1);
             const refreshActiveFeed = async () => {
                 if (refreshInFlight.current) return;
                 if (activeFilter.type !== 'feed' || !activeFilter.id) return;
+
+                if (getPendingForActiveStream().length > 0) {
+                    loadPendingArticles();
+                    return;
+                }
 
                 const activeFeed = foldersRef.current
                     .flatMap(folder => folder.feeds || [])
@@ -4821,9 +4865,15 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                     window.history.pushState({ akkarMobileGuard: true }, '');
                 }
 
+                const pushUserActivatedGuard = () => {
+                    if (navigator.userActivation && !navigator.userActivation.isActive) return;
+                    window.history.pushState({ akkarMobileGuard: true, akkarUserGuard: true }, '');
+                };
+
                 const ensureUserActivatedGuard = () => {
                     if (window.location.hash.startsWith('#saved=')) return;
                     if (window.innerWidth >= 1024) return;
+                    if (navigator.userActivation && !navigator.userActivation.isActive) return;
                     if (!window.history.state?.akkarUserGuard) {
                         window.history.pushState({ akkarMobileGuard: true, akkarUserGuard: true }, '');
                     }
@@ -4836,45 +4886,45 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                     const st = mobileBackStateRef.current;
                     if (st.ttsSettingsOpen) {
                         setTtsSettingsOpen(false);
-                        window.history.pushState({ akkarMobileGuard: true, akkarUserGuard: true }, '');
+                        pushUserActivatedGuard();
                         return;
                     }
                     if (st.isAddFeedOpen) {
                         setIsAddFeedOpen(false);
-                        window.history.pushState({ akkarMobileGuard: true, akkarUserGuard: true }, '');
+                        pushUserActivatedGuard();
                         return;
                     }
                     if (st.isShortcutsOpen) {
                         setIsShortcutsOpen(false);
-                        window.history.pushState({ akkarMobileGuard: true, akkarUserGuard: true }, '');
+                        pushUserActivatedGuard();
                         return;
                     }
                     if (st.showReadLaterOnly) {
                         setShowReadLaterOnly(false);
-                        window.history.pushState({ akkarMobileGuard: true, akkarUserGuard: true }, '');
+                        pushUserActivatedGuard();
                         return;
                     }
                     if (st.ttsExpanded) {
                         setTtsState(prev => ({ ...prev, expanded: false }));
-                        window.history.pushState({ akkarMobileGuard: true, akkarUserGuard: true }, '');
+                        pushUserActivatedGuard();
                         return;
                     }
                     if (!st.isMenuOpen) {
                         setIsMenuOpen(true);
-                        window.history.pushState({ akkarMobileGuard: true, akkarUserGuard: true }, '');
+                        pushUserActivatedGuard();
                     }
                 };
 
-                window.addEventListener('pointerdown', ensureUserActivatedGuard, { capture: true, passive: true });
-                window.addEventListener('touchstart', ensureUserActivatedGuard, { capture: true, passive: true });
+                window.addEventListener('pointerup', ensureUserActivatedGuard, { capture: true, passive: true });
                 window.addEventListener('touchend', ensureUserActivatedGuard, { capture: true, passive: true });
                 window.addEventListener('click', ensureUserActivatedGuard, { capture: true, passive: true });
+                window.addEventListener('keydown', ensureUserActivatedGuard, { capture: true, passive: true });
                 window.addEventListener('popstate', handleMobileBack);
                 return () => {
-                    window.removeEventListener('pointerdown', ensureUserActivatedGuard, { capture: true });
-                    window.removeEventListener('touchstart', ensureUserActivatedGuard, { capture: true });
+                    window.removeEventListener('pointerup', ensureUserActivatedGuard, { capture: true });
                     window.removeEventListener('touchend', ensureUserActivatedGuard, { capture: true });
                     window.removeEventListener('click', ensureUserActivatedGuard, { capture: true });
+                    window.removeEventListener('keydown', ensureUserActivatedGuard, { capture: true });
                     window.removeEventListener('popstate', handleMobileBack);
                 };
             }, []);
@@ -5598,6 +5648,17 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
 
             const startPullRefresh = async () => {
                 if (refreshInFlight.current || isRefreshing) return;
+
+                if (getPendingForActiveStream().length > 0) {
+                    loadPendingArticles();
+                    pullReadyRef.current = false;
+                    pullActive.current = false;
+                    pullDistanceRef.current = 0;
+                    setIsPullDragging(false);
+                    setPullDistance(0);
+                    applyPullTransforms(0, true, false);
+                    return;
+                }
 
                 pullReadyRef.current = false;
                 pullActive.current = false;
