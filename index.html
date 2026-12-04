@@ -2851,11 +2851,23 @@ const [focusedArticleIndex, setFocusedArticleIndex] = useState(-1);
                         Boolean(readUrlsRef.current?.[article.url]) &&
                         !sessionUnreadOverridesRef.current.has(article.url);
 
+                    const existingHasRealImage =
+                        Boolean(existing?.imageUrl) &&
+                        existing.imageUrl !== APP_LOGO &&
+                        !existing.imageUrl.includes('placehold.co');
+                    const incomingHasRealImage =
+                        Boolean(article.imageUrl) &&
+                        article.imageUrl !== APP_LOGO &&
+                        !article.imageUrl.includes('placehold.co');
+
                     combinedMap.set(
                         article.url,
                         existing
                             ? {
                                 ...article,
+                                imageUrl: incomingHasRealImage
+                                    ? article.imageUrl
+                                    : (existingHasRealImage ? existing.imageUrl : article.imageUrl),
                                 read: Boolean(existing.read || (!sessionUnreadOverridesRef.current.has(article.url) && wasReadInRegistry)),
                                 starred: existing.starred
                             }
@@ -3011,12 +3023,67 @@ const [focusedArticleIndex, setFocusedArticleIndex] = useState(-1);
             }, [activeFilter.type, activeFilter.id]);
 
             const preloadedImageUrlsRef = useRef(new Set());
+            const preloadingInFlightRef = useRef(new Map());
+            const preloadPendingQueueRef = useRef([]);
             const preloadQueueTimerRef = useRef(null);
+
+            const drainPreloadQueue = () => {
+                const queue = preloadPendingQueueRef.current;
+                if (!queue.length) {
+                    preloadQueueTimerRef.current = null;
+                    return;
+                }
+
+                const BATCH_SIZE = 12;
+                const batch = queue.splice(0, BATCH_SIZE);
+                const loadedCache = preloadedImageUrlsRef.current;
+                const inFlight = preloadingInFlightRef.current;
+
+                batch.forEach(url => {
+                    if (loadedCache.has(url) || inFlight.has(url)) return;
+                    try {
+                        const img = new Image();
+                        img.decoding = 'async';
+                        inFlight.set(url, img);
+
+                        const finalize = (succeeded) => {
+                            if (inFlight.get(url) === img) {
+                                inFlight.delete(url);
+                            }
+                            if (succeeded) {
+                                if (loadedCache.size >= 2000) {
+                                    const oldest = loadedCache.values().next().value;
+                                    if (oldest) loadedCache.delete(oldest);
+                                }
+                                loadedCache.add(url);
+                            }
+                        };
+
+                        img.onload = () => finalize(true);
+                        img.onerror = () => finalize(false);
+                        img.src = url;
+
+                        if (img.complete && img.naturalWidth > 0) {
+                            finalize(true);
+                        }
+                    } catch {
+                        inFlight.delete(url);
+                    }
+                });
+
+                if (queue.length > 0) {
+                    preloadQueueTimerRef.current = setTimeout(drainPreloadQueue, 80);
+                } else {
+                    preloadQueueTimerRef.current = null;
+                }
+            };
+
             const preloadArticleImages = (items, maxCount = Infinity) => {
                 if (!Array.isArray(items) || items.length === 0) return;
                 if (typeof navigator !== 'undefined' && navigator.connection?.saveData) return;
 
-                const cache = preloadedImageUrlsRef.current;
+                const loadedCache = preloadedImageUrlsRef.current;
+                const inFlight = preloadingInFlightRef.current;
                 const cur = activeFilterRef.current;
                 let activeFeedIds = null;
                 if (cur?.id) {
@@ -3035,60 +3102,54 @@ const [focusedArticleIndex, setFocusedArticleIndex] = useState(-1);
                     ]
                     : items;
 
-                const urlsToLoad = [];
+                const existingQueueSet = new Set(preloadPendingQueueRef.current);
+                const newUrls = [];
                 for (const article of prioritized) {
-                    if (urlsToLoad.length >= maxCount) break;
+                    if (newUrls.length >= maxCount) break;
                     const url = String(article?.imageUrl || '').trim();
                     if (
                         !url ||
                         url === APP_LOGO ||
                         url.includes('placehold.co') ||
                         (!url.startsWith('http://') && !url.startsWith('https://') && !url.startsWith('/')) ||
-                        cache.has(url)
+                        loadedCache.has(url) ||
+                        inFlight.has(url) ||
+                        existingQueueSet.has(url)
                     ) {
                         continue;
                     }
-
-                    if (cache.size >= 2000) {
-                        const oldest = cache.values().next().value;
-                        if (oldest) cache.delete(oldest);
-                    }
-                    cache.add(url);
-                    urlsToLoad.push(url);
+                    existingQueueSet.add(url);
+                    newUrls.push(url);
                 }
 
-                if (urlsToLoad.length === 0) return;
+                if (newUrls.length === 0) return;
 
-                const loadUrl = (url) => {
-                    try {
-                        const img = new Image();
-                        img.decoding = 'async';
-                        img.src = url;
-                    } catch {}
-                };
+                preloadPendingQueueRef.current = [...newUrls, ...preloadPendingQueueRef.current];
 
-                const IMMEDIATE_BATCH = 20;
-                const CHUNK_SIZE = 15;
-                urlsToLoad.slice(0, IMMEDIATE_BATCH).forEach(loadUrl);
-
-                if (urlsToLoad.length > IMMEDIATE_BATCH) {
-                    let offset = IMMEDIATE_BATCH;
-                    const scheduleNextBatch = () => {
-                        if (offset >= urlsToLoad.length) return;
-                        preloadQueueTimerRef.current = setTimeout(() => {
-                            const chunk = urlsToLoad.slice(offset, offset + CHUNK_SIZE);
-                            offset += CHUNK_SIZE;
-                            chunk.forEach(loadUrl);
-                            scheduleNextBatch();
-                        }, 100);
-                    };
-                    scheduleNextBatch();
+                if (!preloadQueueTimerRef.current) {
+                    drainPreloadQueue();
                 }
             };
 
             useEffect(() => {
-                preloadArticleImages(articles);
-            }, [articles]);
+                preloadArticleImages([...pendingArticlesRef.current, ...articles]);
+            }, [articles, activeFilter.type, activeFilter.id]);
+
+            useEffect(() => {
+                const handleVisibilityPreload = () => {
+                    if (!document.hidden) {
+                        preloadArticleImages([...pendingArticlesRef.current, ...articlesRef.current]);
+                    }
+                };
+                document.addEventListener('visibilitychange', handleVisibilityPreload);
+                return () => {
+                    document.removeEventListener('visibilitychange', handleVisibilityPreload);
+                    if (preloadQueueTimerRef.current) {
+                        clearTimeout(preloadQueueTimerRef.current);
+                        preloadQueueTimerRef.current = null;
+                    }
+                };
+            }, []);
 
             const refreshAllFeeds = async (silent = false, initial = false) => {
                 if (!silent && !initial && getPendingForActiveStream().length > 0) {
