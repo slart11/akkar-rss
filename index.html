@@ -4856,23 +4856,26 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                 const cfg = ttsSettingsRef.current;
                 const base = (cfg.serverUrl || '').replace(/\/+$/, '');
                 if (!base || !arts || arts.length === 0) return;
-                const urls = arts.map(a => a?.url).filter(Boolean).slice(0, 120);
-                if (urls.length === 0) return;
-                try {
-                    const res = await fetch(`${base}/api/tts/status`, {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                            ...getTtsHeaders(cfg),
-                        },
-                        body: JSON.stringify({ urls }),
-                    });
-                    if (!res.ok) return;
-                    const data = await res.json();
-                    if (data?.ready && typeof data.ready === 'object') {
-                        setTtsCachedMap(prev => ({ ...prev, ...data.ready }));
-                    }
-                } catch {}
+                const allUrls = [...new Set(arts.map(a => a?.url).filter(Boolean))];
+                if (allUrls.length === 0) return;
+                for (let i = 0; i < allUrls.length; i += 500) {
+                    const urls = allUrls.slice(i, i + 500);
+                    try {
+                        const res = await fetch(`${base}/api/tts/status`, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                ...getTtsHeaders(cfg),
+                            },
+                            body: JSON.stringify({ urls }),
+                        });
+                        if (!res.ok) continue;
+                        const data = await res.json();
+                        if (data?.ready && typeof data.ready === 'object') {
+                            setTtsCachedMap(prev => ({ ...prev, ...data.ready }));
+                        }
+                    } catch {}
+                }
             };
 
             useEffect(() => {
