@@ -5706,7 +5706,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                                     onClick={() => setDarkMode(!darkMode)}
                                     className="p-2 rounded-lg bg-white dark:bg-darkcard border border-brand-100 dark:border-darkborder text-xs font-medium flex flex-col items-center gap-1 hover:border-brand-400"
                                 >
-                                    <i data-lucide={darkMode ? "sun" : "moon"} className="w-4 h-4"></i>
+                                    <NauticalIcon name={darkMode ? 'sun-wave' : 'moon-wave'} className="w-5 h-5" />
                                     Tema
                                 </button>
 
@@ -5813,7 +5813,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                                 title="Innstillinger"
                                 aria-label="Innstillinger"
                             >
-                                <img src="./helm-icon.png" alt="" className="w-5 h-5 shrink-0 object-contain select-none transition-transform duration-300 group-hover:rotate-45" aria-hidden="true" />
+                                <NauticalIcon name="helm" className="w-5 h-5 shrink-0 transition-transform duration-300 group-hover:rotate-45" />
                                 <span>Innstillinger</span>
                             </button>
                         </div>
@@ -6611,7 +6611,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                         title="Åpne meny"
                         aria-label="Åpne meny"
                     >
-                        <img src="./waves-menu-icon.png" alt="" className="w-6 h-6 object-contain select-none" aria-hidden="true" />
+                        <NauticalIcon name="waves-menu" className="w-6 h-6" />
                     </button>
 
                     {/* Uttrekkbar meny */}
@@ -6636,7 +6636,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                         title="Marker alle artikler i denne strømmen som lest og gå videre"
                         aria-label="Marker alle artikler i denne strømmen som lest og gå videre"
                     >
-                        <i data-lucide="check-check" className="w-6 h-6"></i>
+                        <NauticalIcon name="anchor" className="w-6 h-6" />
                     </button>
 
                     {undoReadSnapshot && (
@@ -7129,7 +7129,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                             >
                                 <div className="flex items-center justify-between">
                                     <h3 className="font-bold text-base flex items-center gap-2">
-                                        <img src="./helm-icon.png" alt="" className="w-5 h-5 object-contain select-none" aria-hidden="true" />
+                                        <NauticalIcon name="helm" className="w-5 h-5" />
                                         Innstillinger
                                     </h3>
                                     <button
@@ -8382,6 +8382,66 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                     {isNearViewport ? children : null}
                 </div>
             );
+        }
+
+        function NauticalIcon({ name, className = 'w-5 h-5' }) {
+            const common = {
+                viewBox: '0 0 24 24',
+                className,
+                fill: 'none',
+                stroke: 'currentColor',
+                strokeWidth: 2,
+                strokeLinecap: 'round',
+                strokeLinejoin: 'round',
+                'aria-hidden': true
+            };
+            if (name === 'helm') {
+                return (
+                    <svg {...common}>
+                        <circle cx="12" cy="12" r="7" />
+                        <circle cx="12" cy="12" r="2.2" />
+                        <path d="M12 2.2v2.8M12 19v2.8M2.2 12H5M19 12h2.8M5.1 5.1l2 2M16.9 16.9l2 2M18.9 5.1l-2 2M7.1 16.9l-2 2" />
+                    </svg>
+                );
+            }
+            if (name === 'waves-menu') {
+                return (
+                    <svg {...common}>
+                        <path d="M3 7c1.8 0 2.7-1.4 4.5-1.4S10.2 7 12 7s2.7-1.4 4.5-1.4S19.2 7 21 7" />
+                        <path d="M3 12.7c1.8 0 2.7-1.4 4.5-1.4s2.7 1.4 4.5 1.4 2.7-1.4 4.5-1.4 2.7 1.4 4.5 1.4" />
+                        <path d="M3 18.4c1.8 0 2.7-1.4 4.5-1.4s2.7 1.4 4.5 1.4 2.7-1.4 4.5-1.4 2.7 1.4 4.5 1.4" />
+                    </svg>
+                );
+            }
+            if (name === 'anchor') {
+                return (
+                    <svg {...common}>
+                        <circle cx="12" cy="5" r="2.2" />
+                        <path d="M12 7.2V20.5M8.5 10.5h7" />
+                        <path d="M5 13.5c0 4.2 3.1 7 7 7s7-2.8 7-7" />
+                        <path d="M3.5 14.5l1.5-1.5 1.7 1.3M20.5 14.5L19 13l-1.7 1.3" />
+                    </svg>
+                );
+            }
+            if (name === 'sun-wave') {
+                return (
+                    <svg {...common}>
+                        <path d="M7.5 14.5a4.5 4.5 0 0 1 9 0" />
+                        <path d="M12 5.2v2M5.8 8l1.4 1.4M18.2 8l-1.4 1.4M3.5 14.5H5M19 14.5h1.5" />
+                        <path d="M3 18.2c1.8 0 2.7-1.4 4.5-1.4s2.7 1.4 4.5 1.4 2.7-1.4 4.5-1.4 2.7 1.4 4.5 1.4" />
+                    </svg>
+                );
+            }
+            if (name === 'moon-wave') {
+                return (
+                    <svg {...common}>
+                        <path d="M14.8 13.2a5.2 5.2 0 0 1-6.5-6.5 5.4 5.4 0 1 0 6.5 6.5z" />
+                        <path d="M16.5 5.5v2M15.5 6.5h2" />
+                        <path d="M3 18.2c1.8 0 2.7-1.4 4.5-1.4s2.7 1.4 4.5 1.4 2.7-1.4 4.5-1.4 2.7 1.4 4.5 1.4" />
+                    </svg>
+                );
+            }
+            return null;
         }
 
         function ArticleActionIcon({ name, className = 'w-4 h-4' }) {
