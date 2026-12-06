@@ -1,0 +1,7 @@
+{
+  "name": "akkar-rss",
+  "private": true,
+  "scripts": {
+    "build": "npx --yes esbuild app.jsx --outfile=app.js --jsx=transform --minify --target=es2020"
+  }
+}
