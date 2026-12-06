@@ -1,5 +1,5 @@
-const CACHE_NAME = 'akkar-pwa-v7';
-const PRECACHE_ASSETS = ['./app.js', './icon-512-any.png', './icon-192-any.png', './icon-512.png', './icon-192.png', './starfish-spinner.png', './manifest.webmanifest'];
+const CACHE_NAME = 'akkar-pwa-v8';
+const PRECACHE_ASSETS = ['./app.js', './icon-512-any.png', './icon-192-any.png', './icon-512.png', './icon-192.png', './starfish-spinner.png', './helm-icon.png', './waves-menu-icon.png', './conch-icon.png', './shell-pearl-icon.png', './manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

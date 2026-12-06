@@ -5696,8 +5696,8 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                                     onClick={() => refreshAllFeeds(false, false)}
                                     className="p-2 rounded-lg bg-white dark:bg-darkcard border border-brand-100 dark:border-darkborder text-xs font-medium flex flex-col items-center gap-1 hover:border-brand-400"
                                 >
-                                    <span className={`w-4 h-4 inline-flex items-center justify-center ${isRefreshing ? 'akkar-spin text-brand-500' : ''}`}>
-                                        <i data-lucide="refresh-cw" className="w-4 h-4"></i>
+                                    <span className={`w-5 h-5 inline-flex items-center justify-center ${isRefreshing ? 'akkar-spin' : ''}`}>
+                                        <img src="./starfish-spinner.png" alt="" className="w-5 h-5 object-contain select-none" aria-hidden="true" />
                                     </span>
                                     Oppdater
                                 </button>
@@ -5809,11 +5809,11 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                                     if (mobile) setIsMenuOpen(false);
                                     setIsAppSettingsOpen(true);
                                 }}
-                                className="p-2 rounded-lg hover:bg-brand-100 dark:hover:bg-darkcard text-brand-700 dark:text-brand-200 inline-flex items-center gap-2 text-xs font-medium transition-colors"
+                                className="group p-2 rounded-lg hover:bg-brand-100 dark:hover:bg-darkcard text-brand-700 dark:text-brand-200 inline-flex items-center gap-2 text-xs font-medium transition-colors"
                                 title="Innstillinger"
                                 aria-label="Innstillinger"
                             >
-                                <i data-lucide="settings" className="w-4 h-4"></i>
+                                <img src="./helm-icon.png" alt="" className="w-5 h-5 shrink-0 object-contain select-none transition-transform duration-300 group-hover:rotate-45" aria-hidden="true" />
                                 <span>Innstillinger</span>
                             </button>
                         </div>
@@ -5993,24 +5993,13 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                                         aria-label={showReadLaterOnly ? 'Lukk Lagret' : 'Åpne Lagret'}
                                         aria-expanded={showReadLaterOnly}
                                     >
-                                        <span
-                                            className="w-4 h-4 inline-flex items-center justify-center transition-colors"
-                                            style={{ color: savedTopIconFlash ? '#FFD84D' : 'inherit' }}
-                                        >
-                                            <svg
-                                                viewBox="0 0 24 24"
-                                                className="w-4 h-4"
+                                        <span className="w-5 h-5 inline-flex items-center justify-center">
+                                            <img
+                                                src="./shell-pearl-icon.png"
+                                                alt=""
                                                 aria-hidden="true"
-                                            >
-                                                <path
-                                                    d="M6 3.75A1.75 1.75 0 0 1 7.75 2h8.5A1.75 1.75 0 0 1 18 3.75V22l-6-3.75L6 22V3.75Z"
-                                                    fill={savedTopIconFlash ? 'currentColor' : 'none'}
-                                                    stroke="currentColor"
-                                                    strokeWidth="2"
-                                                    strokeLinecap="round"
-                                                    strokeLinejoin="round"
-                                                />
-                                            </svg>
+                                                className={`w-5 h-5 object-contain select-none transition-transform duration-300 ${savedTopIconFlash ? 'scale-125 drop-shadow-[0_0_6px_rgba(255,216,77,0.9)]' : ''}`}
+                                            />
                                         </span>
                                     </button>
 
@@ -6622,7 +6611,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                         title="Åpne meny"
                         aria-label="Åpne meny"
                     >
-                        <i data-lucide="menu" className="w-6 h-6"></i>
+                        <img src="./waves-menu-icon.png" alt="" className="w-6 h-6 object-contain select-none" aria-hidden="true" />
                     </button>
 
                     {/* Uttrekkbar meny */}
@@ -7140,7 +7129,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                             >
                                 <div className="flex items-center justify-between">
                                     <h3 className="font-bold text-base flex items-center gap-2">
-                                        <i data-lucide="settings" className="w-4 h-4"></i>
+                                        <img src="./helm-icon.png" alt="" className="w-5 h-5 object-contain select-none" aria-hidden="true" />
                                         Innstillinger
                                     </h3>
                                     <button
@@ -8437,37 +8426,19 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
 
             if (name === 'bookmark-plus') {
                 return (
-                    <svg {...common}>
-                        <path d="M6 3.75A1.75 1.75 0 0 1 7.75 2h8.5A1.75 1.75 0 0 1 18 3.75V22l-6-3.75L6 22Z" />
-                        <path d="M12 6v6M9 9h6" />
-                    </svg>
+                    <img src="./shell-pearl-icon.png" alt="" aria-hidden="true" className={`${className} object-contain select-none opacity-65 hover:opacity-100 transition-opacity`} />
                 );
             }
 
             if (name === 'bookmark-check') {
                 return (
-                    <svg {...common}>
-                        <path d="M6 3.75A1.75 1.75 0 0 1 7.75 2h8.5A1.75 1.75 0 0 1 18 3.75V22l-6-3.75L6 22Z" />
-                        <path d="m9 9 2 2 4-4" />
-                    </svg>
+                    <img src="./shell-pearl-icon.png" alt="" aria-hidden="true" className={`${className} object-contain select-none drop-shadow-sm`} />
                 );
             }
 
-            if (name === 'volume-2') {
+            if (name === 'volume-2' || name === 'play') {
                 return (
-                    <svg {...common}>
-                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
-                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
-                    </svg>
-                );
-            }
-
-            if (name === 'play') {
-                return (
-                    <svg {...common}>
-                        <polygon points="7 4 20 12 7 20 7 4" fill="currentColor" />
-                    </svg>
+                    <img src="./conch-icon.png" alt="" aria-hidden="true" className={`${className} object-contain select-none`} />
                 );
             }
 
@@ -8481,9 +8452,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
             }
 
             return (
-                <svg {...common}>
-                    <path d="M6 3.75A1.75 1.75 0 0 1 7.75 2h8.5A1.75 1.75 0 0 1 18 3.75V22l-6-3.75L6 22Z" />
-                </svg>
+                <img src="./shell-pearl-icon.png" alt="" aria-hidden="true" className={`${className} object-contain select-none opacity-65 hover:opacity-100 transition-opacity`} />
             );
         }
 
