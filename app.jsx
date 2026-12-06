@@ -5,14 +5,14 @@ const { useState, useEffect, useMemo, useRef } = React;
         const getFaviconUrl = (url) => {
             try {
                 const parsed = new URL((url || '').trim());
+                const host = parsed.hostname.toLowerCase();
+                if (host === 'tts.autobot.no' || host === 'asletoje.no' || host === 'slart11.github.io' || host === 'localhost' || host === '127.0.0.1') {
+                    return './lighthouse-icon.png';
+                }
                 const sourceUrl = `${parsed.protocol}//${parsed.hostname}`;
-
-                // Hent favicon for selve kilden. Google sin favicon-tjeneste brukes
-                // som en robust mellomtjener, slik at vi ikke er avhengige av at
-                // nettstedet faktisk har /favicon.ico på standardplasseringen.
                 return `https://www.google.com/s2/favicons?domain_url=${encodeURIComponent(sourceUrl)}&sz=64`;
             } catch {
-                return '';
+                return './lighthouse-icon.png';
             }
         };
 
@@ -5706,7 +5706,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                                     onClick={() => setDarkMode(!darkMode)}
                                     className="p-2 rounded-lg bg-white dark:bg-darkcard border border-brand-100 dark:border-darkborder text-xs font-medium flex flex-col items-center gap-1 hover:border-brand-400"
                                 >
-                                    <i data-lucide={darkMode ? "sun" : "moon"} className="w-4 h-4"></i>
+                                    <img src={darkMode ? './sun-waves-icon.png' : './moon-waves-icon.png'} alt="" aria-hidden="true" className="w-5 h-5 object-contain select-none" />
                                     Tema
                                 </button>
 
@@ -6197,10 +6197,12 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
 
                                 <div className="max-w-4xl mx-auto mb-2 px-2 sm:px-0">
                                     <div className="relative">
-                                        <i
-                                            data-lucide="search"
-                                            className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-brand-600/60 dark:text-brand-200/60 pointer-events-none"
-                                        ></i>
+                                        <img
+                                            src="./compass-icon.png"
+                                            alt=""
+                                            aria-hidden="true"
+                                            className="absolute left-2.5 top-1/2 -translate-y-1/2 w-5 h-5 object-contain select-none pointer-events-none"
+                                        />
                                         <input
                                             type="text"
                                             inputMode="search"
@@ -6271,7 +6273,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                                     <div className="min-h-[55vh] flex items-center justify-center px-4 py-6">
                                         <div className="relative w-full max-w-sm aspect-square overflow-hidden rounded-3xl bg-darksidebar shadow-lg">
                                             <img
-                                                src={APP_LOGO}
+                                                src="./empty-ocean-squid.png"
                                                 alt="Akkar"
                                                 className="absolute inset-0 w-full h-full object-cover"
                                             />
@@ -6636,7 +6638,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                         title="Marker alle artikler i denne strømmen som lest og gå videre"
                         aria-label="Marker alle artikler i denne strømmen som lest og gå videre"
                     >
-                        <i data-lucide="check-check" className="w-6 h-6"></i>
+                        <img src="./anchor-icon.png" alt="" aria-hidden="true" className="w-7 h-7 object-contain select-none drop-shadow-sm" />
                     </button>
 
                     {undoReadSnapshot && (
@@ -7472,7 +7474,9 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                                         alt=""
                                         className="w-9 h-9 rounded-lg object-contain bg-white/80 p-1 shrink-0"
                                         onError={(e) => {
-                                            e.currentTarget.style.visibility = 'hidden';
+                                            if (e.currentTarget.dataset.fb) return;
+                                            e.currentTarget.dataset.fb = '1';
+                                            e.currentTarget.src = './lighthouse-icon.png';
                                         }}
                                     />
                                     <div className="min-w-0 flex-1">
@@ -8217,9 +8221,11 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                                                         src={getFeedIconUrl(feed)}
                                                         alt=""
                                                         draggable="false"
-                                                        className="w-3.5 h-3.5 rounded-md shrink-0 object-contain pointer-events-none"
+                                                        className="w-4 h-4 rounded-md shrink-0 object-contain pointer-events-none"
                                                         onError={(e) => {
-                                                            e.currentTarget.style.display = 'none';
+                                                            if (e.currentTarget.dataset.fb) return;
+                                                            e.currentTarget.dataset.fb = '1';
+                                                            e.currentTarget.src = './lighthouse-icon.png';
                                                         }}
                                                     />
                                                     <span className="truncate text-xs sm:text-[13px] font-medium">
