@@ -5670,7 +5670,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                             <div className="flex items-center justify-between gap-3">
                                 <div className="flex items-center gap-3 min-w-0">
                                     <div className="w-12 h-12 rounded-full bg-darkcard text-accent-300 border-2 border-accent-500/50 flex items-center justify-center shrink-0">
-                                        <span className="w-8 h-8 inline-block bg-current shrink-0" aria-hidden="true" style={{ WebkitMaskImage: 'url(./squid-avatar-icon.png)', maskImage: 'url(./squid-avatar-icon.png)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }} />
+                                        <span className="w-9 h-9 inline-block bg-current shrink-0" aria-hidden="true" style={{ WebkitMaskImage: 'url(./squid-avatar-icon.png)', maskImage: 'url(./squid-avatar-icon.png)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }} />
                                     </div>
                                     <div className="min-w-0">
                                         <div className="font-bold text-brand-900 dark:text-white truncate">Min konto</div>
@@ -5707,7 +5707,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                                     className="p-2 rounded-lg bg-white dark:bg-darkcard border border-brand-100 dark:border-darkborder text-xs font-medium flex flex-col items-center gap-1 hover:border-brand-400"
                                 >
                                     <span
-                                        className="w-6 h-5 inline-block bg-current shrink-0"
+                                        className="w-9 h-7 inline-block bg-current shrink-0"
                                         aria-hidden="true"
                                         style={{
                                             WebkitMaskImage: `url(${darkMode ? './anglerfish-light-on.png' : './anglerfish-dark-off.png'})`,
@@ -6010,7 +6010,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                                             <span
                                                 aria-hidden="true"
                                                 className={`w-5 h-5 inline-block bg-current transition-transform duration-300 ${savedTopIconFlash ? 'scale-125' : ''}`}
-                                                style={{ WebkitMaskImage: 'url(./shell-pearl-icon.png)', maskImage: 'url(./shell-pearl-icon.png)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }}
+                                                style={{ WebkitMaskImage: 'url(./treasure-chest-icon.png)', maskImage: 'url(./treasure-chest-icon.png)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }}
                                             />
                                         </span>
                                     </button>
@@ -8498,13 +8498,13 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
 
             if (name === 'bookmark-plus') {
                 return (
-                    <span aria-hidden="true" className={`${className} inline-block bg-current opacity-65 hover:opacity-100 transition-opacity`} style={{ WebkitMaskImage: 'url(./shell-pearl-icon.png)', maskImage: 'url(./shell-pearl-icon.png)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }} />
+                    <span aria-hidden="true" className={`${className} inline-block bg-current opacity-65 hover:opacity-100 transition-opacity`} style={{ WebkitMaskImage: 'url(./treasure-chest-icon.png)', maskImage: 'url(./treasure-chest-icon.png)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }} />
                 );
             }
 
             if (name === 'bookmark-check') {
                 return (
-                    <span aria-hidden="true" className={`${className} inline-block bg-current`} style={{ WebkitMaskImage: 'url(./shell-pearl-icon.png)', maskImage: 'url(./shell-pearl-icon.png)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }} />
+                    <span aria-hidden="true" className={`${className} inline-block bg-current`} style={{ WebkitMaskImage: 'url(./treasure-chest-open-icon.png)', maskImage: 'url(./treasure-chest-open-icon.png)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }} />
                 );
             }
 
@@ -8524,7 +8524,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
             }
 
             return (
-                <span aria-hidden="true" className={`${className} inline-block bg-current opacity-65 hover:opacity-100 transition-opacity`} style={{ WebkitMaskImage: 'url(./shell-pearl-icon.png)', maskImage: 'url(./shell-pearl-icon.png)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }} />
+                <span aria-hidden="true" className={`${className} inline-block bg-current opacity-65 hover:opacity-100 transition-opacity`} style={{ WebkitMaskImage: 'url(./treasure-chest-icon.png)', maskImage: 'url(./treasure-chest-icon.png)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }} />
             );
         }
 
