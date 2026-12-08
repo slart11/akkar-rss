@@ -5670,7 +5670,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                             <div className="flex items-center justify-between gap-3">
                                 <div className="flex items-center gap-3 min-w-0">
                                     <div className="w-12 h-12 rounded-full bg-darkcard text-accent-300 border-2 border-accent-500/50 flex items-center justify-center shrink-0">
-                                        <i data-lucide="user" className="w-6 h-6"></i>
+                                        <span className="w-8 h-8 inline-block bg-current shrink-0" aria-hidden="true" style={{ WebkitMaskImage: 'url(./squid-avatar-icon.png)', maskImage: 'url(./squid-avatar-icon.png)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }} />
                                     </div>
                                     <div className="min-w-0">
                                         <div className="font-bold text-brand-900 dark:text-white truncate">Min konto</div>
@@ -6006,12 +6006,11 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                                         aria-label={showReadLaterOnly ? 'Lukk Lagret' : 'Åpne Lagret'}
                                         aria-expanded={showReadLaterOnly}
                                     >
-                                        <span className="w-5 h-5 inline-flex items-center justify-center">
-                                            <img
-                                                src="./shell-pearl-icon.png"
-                                                alt=""
+                                        <span className="w-5 h-5 inline-flex items-center justify-center" style={{ color: savedTopIconFlash ? '#FFD84D' : 'inherit' }}>
+                                            <span
                                                 aria-hidden="true"
-                                                className={`w-5 h-5 object-contain select-none transition-transform duration-300 ${savedTopIconFlash ? 'scale-125 drop-shadow-[0_0_6px_rgba(255,216,77,0.9)]' : ''}`}
+                                                className={`w-5 h-5 inline-block bg-current transition-transform duration-300 ${savedTopIconFlash ? 'scale-125' : ''}`}
+                                                style={{ WebkitMaskImage: 'url(./shell-pearl-icon.png)', maskImage: 'url(./shell-pearl-icon.png)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }}
                                             />
                                         </span>
                                     </button>
@@ -8499,13 +8498,13 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
 
             if (name === 'bookmark-plus') {
                 return (
-                    <img src="./shell-pearl-icon.png" alt="" aria-hidden="true" className={`${className} object-contain select-none opacity-65 hover:opacity-100 transition-opacity`} />
+                    <span aria-hidden="true" className={`${className} inline-block bg-current opacity-65 hover:opacity-100 transition-opacity`} style={{ WebkitMaskImage: 'url(./shell-pearl-icon.png)', maskImage: 'url(./shell-pearl-icon.png)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }} />
                 );
             }
 
             if (name === 'bookmark-check') {
                 return (
-                    <img src="./shell-pearl-icon.png" alt="" aria-hidden="true" className={`${className} object-contain select-none drop-shadow-sm`} />
+                    <span aria-hidden="true" className={`${className} inline-block bg-current`} style={{ WebkitMaskImage: 'url(./shell-pearl-icon.png)', maskImage: 'url(./shell-pearl-icon.png)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }} />
                 );
             }
 
@@ -8525,7 +8524,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
             }
 
             return (
-                <img src="./shell-pearl-icon.png" alt="" aria-hidden="true" className={`${className} object-contain select-none opacity-65 hover:opacity-100 transition-opacity`} />
+                <span aria-hidden="true" className={`${className} inline-block bg-current opacity-65 hover:opacity-100 transition-opacity`} style={{ WebkitMaskImage: 'url(./shell-pearl-icon.png)', maskImage: 'url(./shell-pearl-icon.png)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }} />
             );
         }
 
