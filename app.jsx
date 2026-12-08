@@ -5706,7 +5706,20 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                                     onClick={() => setDarkMode(!darkMode)}
                                     className="p-2 rounded-lg bg-white dark:bg-darkcard border border-brand-100 dark:border-darkborder text-xs font-medium flex flex-col items-center gap-1 hover:border-brand-400"
                                 >
-                                    <NauticalIcon name={darkMode ? 'sun-wave' : 'moon-wave'} className="w-5 h-5" />
+                                    <span
+                                        className="w-6 h-5 inline-block bg-current shrink-0"
+                                        aria-hidden="true"
+                                        style={{
+                                            WebkitMaskImage: `url(${darkMode ? './anglerfish-light-on.png' : './anglerfish-dark-off.png'})`,
+                                            maskImage: `url(${darkMode ? './anglerfish-light-on.png' : './anglerfish-dark-off.png'})`,
+                                            WebkitMaskSize: 'contain',
+                                            maskSize: 'contain',
+                                            WebkitMaskRepeat: 'no-repeat',
+                                            maskRepeat: 'no-repeat',
+                                            WebkitMaskPosition: 'center',
+                                            maskPosition: 'center',
+                                        }}
+                                    />
                                     Tema
                                 </button>
 
