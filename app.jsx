@@ -5696,9 +5696,20 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                                     onClick={() => refreshAllFeeds(false, false)}
                                     className="p-2 rounded-lg bg-white dark:bg-darkcard border border-brand-100 dark:border-darkborder text-xs font-medium flex flex-col items-center gap-1 hover:border-brand-400"
                                 >
-                                    <span className={`w-5 h-5 inline-flex items-center justify-center ${isRefreshing ? 'akkar-spin' : ''}`}>
-                                        <img src="./starfish-spinner.png" alt="" className="w-5 h-5 object-contain select-none" aria-hidden="true" />
-                                    </span>
+                                    <span
+                                        className={`w-7 h-7 inline-block bg-current shrink-0 ${isRefreshing ? 'akkar-spin' : ''}`}
+                                        aria-hidden="true"
+                                        style={{
+                                            WebkitMaskImage: 'url(./refresh-fish-icon.png)',
+                                            maskImage: 'url(./refresh-fish-icon.png)',
+                                            WebkitMaskSize: 'contain',
+                                            maskSize: 'contain',
+                                            WebkitMaskRepeat: 'no-repeat',
+                                            maskRepeat: 'no-repeat',
+                                            WebkitMaskPosition: 'center',
+                                            maskPosition: 'center',
+                                        }}
+                                    />
                                     Oppdater
                                 </button>
 
@@ -6301,10 +6312,11 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                                                         disabled={isRefreshing}
                                                         className="mt-3 inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-white/95 hover:bg-white disabled:opacity-60 text-darksidebar text-sm font-bold shadow-lg transition-colors"
                                                     >
-                                                        <i
-                                                            data-lucide="refresh-cw"
-                                                            className={`w-4 h-4 ${isRefreshing ? 'akkar-spin' : ''}`}
-                                                        ></i>
+                                                        <span
+                                                            aria-hidden="true"
+                                                            className={`w-5 h-5 inline-block bg-current shrink-0 ${isRefreshing ? 'akkar-spin' : ''}`}
+                                                            style={{ WebkitMaskImage: 'url(./refresh-fish-icon.png)', maskImage: 'url(./refresh-fish-icon.png)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }}
+                                                        />
                                                         Oppdater strømmen
                                                     </button>
                                                 )}
