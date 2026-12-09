@@ -8669,34 +8669,22 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
         }
 
         function SwimmingFishRefreshIcon({ active = false, className = 'w-7 h-7' }) {
-            const fish = (
-                <g className="akkar-fish-body" style={{ transformOrigin: '43.61px 15.10px' }}>
-                    <path d="M 13.15 21.98 L 13.65 20.01 L 14.44 18.13 L 15.45 16.32 L 16.66 14.59 L 18.06 12.98 L 19.64 11.49 L 21.38 10.16 L 23.28 9.00 L 25.30 8.03 L 27.43 7.26 L 29.65 6.71 L 31.93 6.41 L 34.24 6.34 L 36.56 6.53 L 38.85 6.97 L 41.08 7.66 L 43.22 8.61 L 45.22 9.79 L 47.07 11.20 L 48.72 12.82 L 50.13 14.63 L 51.28 16.60 L 52.13 18.70 L 52.61 20.90 L 52.64 23.17 L 51.50 25.67 L 49.06 24.70 L 47.49 23.66 L 46.08 22.70 L 44.75 21.82 L 43.47 21.01 L 42.22 20.27 L 40.99 19.60 L 39.75 18.98 L 38.51 18.42 L 37.25 17.93 L 35.97 17.49 L 34.67 17.12 L 33.33 16.82 L 31.96 16.60 L 30.56 16.46 L 29.12 16.42 L 27.66 16.49 L 26.18 16.67 L 24.69 16.96 L 23.19 17.39 L 21.70 17.95 L 20.23 18.64 L 18.79 19.48 L 17.39 20.46 L 16.03 21.56 L 14.65 22.77" />
-                    <path d="M 47.35 12.70 Q 46.34 17.07 42.17 19.21" />
-                    <path d="M 40.77 7.55 Q 33.86 2.87 28.31 7.01" />
-                    <path d="M 38.71 18.51 Q 34.44 20.19 33.33 16.82" />
-                    <circle cx="48.90" cy="19.37" r="1.6" fill="currentColor" stroke="none" />
-                    <g className="akkar-fish-tail" style={{ transformOrigin: '13.90px 22.38px' }}>
-                        <path d="M 13.15 21.98 Q 8.89 24.49 5.84 29.25 Q 9.78 26.46 12.30 25.98 Q 14.32 27.26 17.05 29.90 Q 16.02 26.50 14.65 22.77" />
-                    </g>
-                </g>
-            );
             return (
-                <svg
-                    viewBox="0 0 64 64"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.7"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
+                <span
                     aria-hidden="true"
-                    className={`akkar-fish-svg shrink-0 ${className} ${active ? 'akkar-fish-swimming' : ''}`}
-                >
-                    <g className="akkar-fish-orbit">
-                        {fish}
-                        <g transform="rotate(180 32 32)">{fish}</g>
-                    </g>
-                </svg>
+                    className={`inline-block bg-current shrink-0 ${className} ${active ? 'akkar-spin' : ''}`}
+                    style={{
+                        WebkitMaskImage: 'url(./refresh-fish-icon.png)',
+                        maskImage: 'url(./refresh-fish-icon.png)',
+                        WebkitMaskSize: 'contain',
+                        maskSize: 'contain',
+                        WebkitMaskRepeat: 'no-repeat',
+                        maskRepeat: 'no-repeat',
+                        WebkitMaskPosition: 'center',
+                        maskPosition: 'center',
+                        ...(active ? { animationDuration: '1.4s' } : {}),
+                    }}
+                />
             );
         }
 

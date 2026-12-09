@@ -1,4 +1,4 @@
-const CACHE_NAME = 'akkar-pwa-v19';
+const CACHE_NAME = 'akkar-pwa-v20';
 const PRECACHE_ASSETS = ['./app.js', './icon-512-any.png', './icon-192-any.png', './icon-512.png', './icon-192.png', './starfish-spinner.png', './conch-icon.png', './treasure-chest-icon.png', './treasure-chest-open-icon.png', './squid-avatar-icon.png', './folder-wave-icon.png', './anglerfish-light-on.png', './anglerfish-dark-off.png', './refresh-fish-icon.png', './manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {
