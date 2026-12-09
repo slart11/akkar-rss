@@ -8708,7 +8708,8 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                 >
                     <g
                         className="akkar-fish-orbit"
-                        onAnimationIteration={() => {
+                        onAnimationIteration={(e) => {
+                            if (e.target !== e.currentTarget) return;
                             if (!activeRef.current) setSpinning(false);
                         }}
                     >

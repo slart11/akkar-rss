@@ -117,42 +117,52 @@
         }
         @keyframes akkar-fish-tail-wag {
             0%, 100% { transform: rotate(0deg); }
-            25% { transform: rotate(16deg); }
-            75% { transform: rotate(-16deg); }
+            25% { transform: rotate(24deg); }
+            75% { transform: rotate(-24deg); }
         }
         @keyframes akkar-fish-body-rock {
             0%, 100% { transform: rotate(0deg); }
-            25% { transform: rotate(-2.8deg); }
-            75% { transform: rotate(2.8deg); }
+            25% { transform: rotate(-4.5deg); }
+            75% { transform: rotate(4.5deg); }
         }
         @keyframes akkar-fish-fin-out {
             0%, 100% { transform: rotate(0deg); }
-            25% { transform: rotate(9deg); }
-            75% { transform: rotate(-9deg); }
+            25% { transform: rotate(14deg); }
+            75% { transform: rotate(-14deg); }
         }
         @keyframes akkar-fish-fin-in {
             0%, 100% { transform: rotate(0deg); }
-            25% { transform: rotate(-9deg); }
-            75% { transform: rotate(9deg); }
+            25% { transform: rotate(-14deg); }
+            75% { transform: rotate(14deg); }
+        }
+        .akkar-fish-orbit,
+        .akkar-fish-body,
+        .akkar-fish-tail,
+        .akkar-fish-fin-out,
+        .akkar-fish-fin-in {
+            transform-box: view-box;
         }
         .akkar-fish-swimming .akkar-fish-orbit {
-            animation: akkar-fish-orbit 1.6s linear infinite;
+            animation: akkar-fish-orbit 1.8s linear infinite;
             transform-origin: 32px 32px;
         }
         .akkar-fish-swimming .akkar-fish-body {
-            animation: akkar-fish-body-rock 0.48s ease-in-out infinite;
+            animation: akkar-fish-body-rock 0.42s ease-in-out infinite;
         }
         .akkar-fish-swimming .akkar-fish-tail {
-            animation: akkar-fish-tail-wag 0.48s ease-in-out -0.12s infinite;
+            animation: akkar-fish-tail-wag 0.42s ease-in-out -0.10s infinite;
         }
         .akkar-fish-swimming .akkar-fish-fin-out {
-            animation: akkar-fish-fin-out 0.48s ease-in-out infinite;
+            animation: akkar-fish-fin-out 0.42s ease-in-out infinite;
         }
         .akkar-fish-swimming .akkar-fish-fin-in {
-            animation: akkar-fish-fin-in 0.48s ease-in-out infinite;
+            animation: akkar-fish-fin-in 0.42s ease-in-out infinite;
         }
         button:hover .akkar-fish-svg:not(.akkar-fish-swimming) .akkar-fish-tail {
-            animation: akkar-fish-tail-wag 0.72s ease-in-out infinite;
+            animation: akkar-fish-tail-wag 0.55s ease-in-out infinite;
+        }
+        button:hover .akkar-fish-svg:not(.akkar-fish-swimming) .akkar-fish-body {
+            animation: akkar-fish-body-rock 0.55s ease-in-out infinite;
         }
         @keyframes akkar-boot-pulse {
             0%, 100% { transform: scale(1); opacity: 0.72; }
@@ -453,6 +463,6 @@
         })();
     </script>
 
-    <script src="./app.js?v=24"></script>
+    <script src="./app.js?v=25"></script>
 </body>
 </html>
