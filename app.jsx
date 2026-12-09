@@ -8678,25 +8678,44 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
             useEffect(() => {
                 if (active) setSpinning(true);
             }, [active]);
+            const fish = (
+                <g className="akkar-fish-body" style={{ transformOrigin: '45.45px 18.87px' }}>
+                    <path d="M 16.36 19.78 L 16.90 18.21 L 17.71 16.78 L 18.67 15.43 L 19.78 14.15 L 21.01 12.97 L 22.36 11.89 L 23.82 10.91 L 25.38 10.06 L 27.02 9.33 L 28.73 8.74 L 30.51 8.30 L 32.34 8.01 L 34.20 7.88 L 36.07 7.91 L 37.96 8.11 L 39.82 8.49 L 41.65 9.03 L 43.43 9.75 L 45.14 10.63 L 46.76 11.68 L 48.27 12.89 L 49.64 14.24 L 50.85 15.73 L 51.89 17.34 L 52.71 19.06 L 53.30 20.86 L 53.61 22.74 L 53.58 24.65 L 53.05 26.60 L 50.51 28.74 L 47.37 28.05 L 46.01 27.23 L 44.94 26.45 L 44.02 25.72 L 43.17 25.02 L 42.38 24.35 L 41.61 23.70 L 40.86 23.08 L 40.10 22.48 L 39.34 21.90 L 38.56 21.34 L 37.75 20.81 L 36.92 20.30 L 36.05 19.83 L 35.14 19.40 L 34.20 19.02 L 33.21 18.68 L 32.19 18.40 L 31.13 18.18 L 30.04 18.03 L 28.91 17.95 L 27.76 17.95 L 26.58 18.03 L 25.39 18.20 L 24.19 18.47 L 22.98 18.82 L 21.77 19.27 L 20.55 19.81 L 19.33 20.43 L 18.01 21.07" />
+                    <path d="M 44.35 17.49 L 42.89 16.37 L 41.33 15.39 L 39.68 14.57 L 37.96 13.91 L 36.18 13.41 L 34.37 13.10 L 32.53 12.96 L 30.69 13.00 L 28.86 13.21 L 27.06 13.60" />
+                    <g className="akkar-fish-fin-out" style={{ transformOrigin: '47.38px 12.15px' }}>
+                        <path d="M 47.38 12.15 Q 47.97 8.14 43.92 4.24 Q 40.03 5.12 39.64 8.44" />
+                    </g>
+                    <g className="akkar-fish-fin-in" style={{ transformOrigin: '39.65px 22.13px' }}>
+                        <path d="M 39.65 22.13 Q 36.93 24.25 34.91 24.78 Q 34.59 22.56 35.69 19.66" />
+                    </g>
+                    <circle cx="50.53" cy="21.39" r="1.5" fill="currentColor" stroke="none" />
+                    <circle cx="46.1" cy="23.92" r="1.5" fill="currentColor" stroke="none" />
+                    <g className="akkar-fish-tail" style={{ transformOrigin: '17.19px 20.43px' }}>
+                        <path d="M 16.36 19.78 Q 11.71 20.75 8.24 25.63 Q 11.90 24.08 14.80 24.16 Q 17.03 25.80 19.28 28.11 Q 19.29 24.81 18.01 21.07" />
+                    </g>
+                </g>
+            );
             return (
-                <span
+                <svg
+                    viewBox="0 0 64 64"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.65"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
                     aria-hidden="true"
-                    onAnimationIteration={() => {
-                        if (!activeRef.current) setSpinning(false);
-                    }}
-                    className={`inline-block bg-current shrink-0 ${className} ${spinning ? 'akkar-spin' : ''}`}
-                    style={{
-                        WebkitMaskImage: 'url(./refresh-fish-icon.png?v=23)',
-                        maskImage: 'url(./refresh-fish-icon.png?v=23)',
-                        WebkitMaskSize: 'contain',
-                        maskSize: 'contain',
-                        WebkitMaskRepeat: 'no-repeat',
-                        maskRepeat: 'no-repeat',
-                        WebkitMaskPosition: 'center',
-                        maskPosition: 'center',
-                        ...(spinning ? { animationDuration: '1.4s' } : {}),
-                    }}
-                />
+                    className={`akkar-fish-svg shrink-0 ${className} ${spinning ? 'akkar-fish-swimming' : ''}`}
+                >
+                    <g
+                        className="akkar-fish-orbit"
+                        onAnimationIteration={() => {
+                            if (!activeRef.current) setSpinning(false);
+                        }}
+                    >
+                        {fish}
+                        <g transform="rotate(180 32 32)">{fish}</g>
+                    </g>
+                </svg>
             );
         }
 

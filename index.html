@@ -117,26 +117,42 @@
         }
         @keyframes akkar-fish-tail-wag {
             0%, 100% { transform: rotate(0deg); }
-            25% { transform: rotate(14deg); }
-            75% { transform: rotate(-14deg); }
+            25% { transform: rotate(16deg); }
+            75% { transform: rotate(-16deg); }
         }
         @keyframes akkar-fish-body-rock {
             0%, 100% { transform: rotate(0deg); }
-            25% { transform: rotate(-3.2deg); }
-            75% { transform: rotate(3.2deg); }
+            25% { transform: rotate(-2.8deg); }
+            75% { transform: rotate(2.8deg); }
+        }
+        @keyframes akkar-fish-fin-out {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(9deg); }
+            75% { transform: rotate(-9deg); }
+        }
+        @keyframes akkar-fish-fin-in {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-9deg); }
+            75% { transform: rotate(9deg); }
         }
         .akkar-fish-swimming .akkar-fish-orbit {
-            animation: akkar-fish-orbit 1.7s linear infinite;
+            animation: akkar-fish-orbit 1.6s linear infinite;
             transform-origin: 32px 32px;
         }
-        .akkar-fish-swimming .akkar-fish-tail {
-            animation: akkar-fish-tail-wag 0.44s ease-in-out infinite;
-        }
         .akkar-fish-swimming .akkar-fish-body {
-            animation: akkar-fish-body-rock 0.44s ease-in-out infinite;
+            animation: akkar-fish-body-rock 0.48s ease-in-out infinite;
+        }
+        .akkar-fish-swimming .akkar-fish-tail {
+            animation: akkar-fish-tail-wag 0.48s ease-in-out -0.12s infinite;
+        }
+        .akkar-fish-swimming .akkar-fish-fin-out {
+            animation: akkar-fish-fin-out 0.48s ease-in-out infinite;
+        }
+        .akkar-fish-swimming .akkar-fish-fin-in {
+            animation: akkar-fish-fin-in 0.48s ease-in-out infinite;
         }
         button:hover .akkar-fish-svg:not(.akkar-fish-swimming) .akkar-fish-tail {
-            animation: akkar-fish-tail-wag 0.65s ease-in-out infinite;
+            animation: akkar-fish-tail-wag 0.72s ease-in-out infinite;
         }
         @keyframes akkar-boot-pulse {
             0%, 100% { transform: scale(1); opacity: 0.72; }
@@ -437,6 +453,6 @@
         })();
     </script>
 
-    <script src="./app.js?v=23"></script>
+    <script src="./app.js?v=24"></script>
 </body>
 </html>
