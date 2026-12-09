@@ -6533,17 +6533,20 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                                             transition: 'transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease',
                                         }}
                                     >
-                                        <img
+                                        <span
                                             ref={pullIconRef}
-                                            src="./starfish-spinner.png"
-                                            alt=""
-                                            width="24"
-                                            height="24"
-                                            decoding="sync"
                                             aria-hidden="true"
-                                            className={`w-6 h-6 shrink-0 select-none ${isRefreshing ? 'akkar-spin' : ''}`}
+                                            className={`w-6 h-6 inline-block bg-current shrink-0 select-none ${isRefreshing ? 'akkar-spin' : ''}`}
                                             style={{
-                                                ...(isRefreshing ? { animationDuration: '1.5s' } : { transform: 'rotate(0deg)' }),
+                                                WebkitMaskImage: 'url(./refresh-fish-icon.png?v=22)',
+                                                maskImage: 'url(./refresh-fish-icon.png?v=22)',
+                                                WebkitMaskSize: 'contain',
+                                                maskSize: 'contain',
+                                                WebkitMaskRepeat: 'no-repeat',
+                                                maskRepeat: 'no-repeat',
+                                                WebkitMaskPosition: 'center',
+                                                maskPosition: 'center',
+                                                ...(isRefreshing ? { animationDuration: '1.4s' } : { transform: 'rotate(0deg)' }),
                                                 transformOrigin: '50% 50%',
                                             }}
                                         />
@@ -8674,8 +8677,8 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                     aria-hidden="true"
                     className={`inline-block bg-current shrink-0 ${className} ${active ? 'akkar-spin' : ''}`}
                     style={{
-                        WebkitMaskImage: 'url(./refresh-fish-icon.png?v=21)',
-                        maskImage: 'url(./refresh-fish-icon.png?v=21)',
+                        WebkitMaskImage: 'url(./refresh-fish-icon.png?v=22)',
+                        maskImage: 'url(./refresh-fish-icon.png?v=22)',
                         WebkitMaskSize: 'contain',
                         maskSize: 'contain',
                         WebkitMaskRepeat: 'no-repeat',
