@@ -4925,8 +4925,8 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                     unread_urls: unreadUrlsRef.current || {},
                     starred_articles: starredMap,
                     unstarred_urls: unstarredUrlsRef.current || {},
-                    folders: foldersRef.current || [],
-                    folders_updated_at: Number(localStorage.getItem('akkar_folders_updated_at') || 0),
+                    folders: (Number(localStorage.getItem('akkar_folders_updated_at') || 0) > 0 || Object.keys(readUrlsRef.current || {}).length > 0) ? (foldersRef.current || []) : [],
+                    folders_updated_at: Number(localStorage.getItem('akkar_folders_updated_at') || 0) || (Object.keys(readUrlsRef.current || {}).length > 0 ? 1 : 0),
                     settings: {
                         streamSettings,
                         globalStreamSettings,
@@ -5082,7 +5082,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                             applyCloudStateToLocal(serverState);
                             cloudHydratedRef.current = true;
                             // Send sammenslått lokal historikk tilbake til server slik at eldre lokal data (f.eks. fra github.io) blir berget
-                            const hasLocalData = Object.keys(readUrlsRef.current || {}).length > 0 || (articlesRef.current || []).some(a => a?.starred) || (foldersRef.current || []).length > 0;
+                            const hasLocalData = Object.keys(readUrlsRef.current || {}).length > 0 || (articlesRef.current || []).some(a => a?.starred) || Number(localStorage.getItem('akkar_folders_updated_at') || 0) > 0;
                             if (hasLocalData) {
                                 setTimeout(() => pushCloudStateRef.current?.(false), 300);
                             }
