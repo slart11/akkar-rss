@@ -6538,8 +6538,8 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                                             aria-hidden="true"
                                             className={`w-6 h-6 inline-block bg-current shrink-0 select-none ${isRefreshing ? 'akkar-spin' : ''}`}
                                             style={{
-                                                WebkitMaskImage: 'url(./refresh-fish-icon.png?v=22)',
-                                                maskImage: 'url(./refresh-fish-icon.png?v=22)',
+                                                WebkitMaskImage: 'url(./refresh-fish-icon.png?v=23)',
+                                                maskImage: 'url(./refresh-fish-icon.png?v=23)',
                                                 WebkitMaskSize: 'contain',
                                                 maskSize: 'contain',
                                                 WebkitMaskRepeat: 'no-repeat',
@@ -8672,20 +8672,29 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
         }
 
         function SwimmingFishRefreshIcon({ active = false, className = 'w-7 h-7' }) {
+            const [spinning, setSpinning] = useState(Boolean(active));
+            const activeRef = useRef(Boolean(active));
+            activeRef.current = Boolean(active);
+            useEffect(() => {
+                if (active) setSpinning(true);
+            }, [active]);
             return (
                 <span
                     aria-hidden="true"
-                    className={`inline-block bg-current shrink-0 ${className} ${active ? 'akkar-spin' : ''}`}
+                    onAnimationIteration={() => {
+                        if (!activeRef.current) setSpinning(false);
+                    }}
+                    className={`inline-block bg-current shrink-0 ${className} ${spinning ? 'akkar-spin' : ''}`}
                     style={{
-                        WebkitMaskImage: 'url(./refresh-fish-icon.png?v=22)',
-                        maskImage: 'url(./refresh-fish-icon.png?v=22)',
+                        WebkitMaskImage: 'url(./refresh-fish-icon.png?v=23)',
+                        maskImage: 'url(./refresh-fish-icon.png?v=23)',
                         WebkitMaskSize: 'contain',
                         maskSize: 'contain',
                         WebkitMaskRepeat: 'no-repeat',
                         maskRepeat: 'no-repeat',
                         WebkitMaskPosition: 'center',
                         maskPosition: 'center',
-                        ...(active ? { animationDuration: '1.4s' } : {}),
+                        ...(spinning ? { animationDuration: '1.4s' } : {}),
                     }}
                 />
             );
