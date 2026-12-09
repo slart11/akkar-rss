@@ -1527,11 +1527,50 @@ const { useState, useEffect, useMemo, useRef } = React;
                         }
                     }
                 }
+                const uMap = { ...(unreadUrlsRef.current || {}) };
+                let uChanged = false;
+                for (const u of urls) {
+                    if (!u) continue;
+                    if (isRead) {
+                        if (uMap[u]) { delete uMap[u]; uChanged = true; }
+                    } else {
+                        uMap[u] = now; uChanged = true;
+                    }
+                }
+                if (uChanged) {
+                    unreadUrlsRef.current = uMap;
+                    try { localStorage.setItem('akkar_unread_urls_v1', JSON.stringify(uMap)); } catch {}
+                }
                 if (changed) {
                     readUrlsRef.current = map;
                     saveReadUrlsToStorage();
                 }
+                if (changed || uChanged) {
+                    scheduleCloudSyncRef.current?.();
+                }
             };
+
+            const unreadUrlsRef = useRef((() => {
+                try {
+                    const raw = localStorage.getItem('akkar_unread_urls_v1');
+                    const parsed = raw ? JSON.parse(raw) : null;
+                    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+                } catch { return {}; }
+            })());
+            const unstarredUrlsRef = useRef((() => {
+                try {
+                    const raw = localStorage.getItem('akkar_unstarred_urls_v1');
+                    const parsed = raw ? JSON.parse(raw) : null;
+                    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+                } catch { return {}; }
+            })());
+            const cloudHydratedRef = useRef(false);
+            const cloudApplyingRef = useRef(false);
+            const cloudSyncTimerRef = useRef(null);
+            const scheduleCloudSyncRef = useRef(null);
+            const pushCloudStateRef = useRef(null);
+            const foldersMountedRef = useRef(false);
+            const settingsMountedRef = useRef(false);
 
             // UI State
             const findTopmostSidebarFeed = (folderList, articleList, preferWithArticles = true) => {
@@ -1870,6 +1909,11 @@ const [focusedArticleIndex, setFocusedArticleIndex] = useState(-1);
             useEffect(() => {
                 try {
                     localStorage.setItem('akkar_folders_v3', JSON.stringify(folders));
+                    if (foldersMountedRef.current && !cloudApplyingRef.current) {
+                        localStorage.setItem('akkar_folders_updated_at', String(Date.now()));
+                        scheduleCloudSyncRef.current?.();
+                    }
+                    foldersMountedRef.current = true;
                 } catch (e) {
                     console.warn('Kunne ikke lagre mapper lokalt:', e);
                 }
@@ -1894,6 +1938,14 @@ const [focusedArticleIndex, setFocusedArticleIndex] = useState(-1);
                 try { localStorage.setItem('akkar_blocked_words', JSON.stringify(blockedWords)); }
                 catch (e) { console.warn('Kunne ikke lagre skjulte ord:', e); }
             }, [blockedWords]);
+
+            useEffect(() => {
+                if (settingsMountedRef.current && !cloudApplyingRef.current) {
+                    try { localStorage.setItem('akkar_settings_updated_at', String(Date.now())); } catch {}
+                    scheduleCloudSyncRef.current?.();
+                }
+                settingsMountedRef.current = true;
+            }, [streamSettings, globalStreamSettings, feedSpecificSettings, blockedWords]);
 
             useEffect(() => {
                 try { localStorage.setItem('akkar_feed_health', JSON.stringify(feedHealth)); }
@@ -4097,9 +4149,20 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
 
                 setArticles(prev => prev.map(a =>
                     a.id === id
-                        ? { ...a, starred: !a.starred }
+                        ? { ...a, starred: !a.starred, starred_at: !a.starred ? Date.now() : a.starred_at }
                         : a
                 ));
+                if (currentArticle?.url) {
+                    const uMap = { ...(unstarredUrlsRef.current || {}) };
+                    if (isBeingSaved) {
+                        delete uMap[currentArticle.url];
+                    } else {
+                        uMap[currentArticle.url] = Date.now();
+                    }
+                    unstarredUrlsRef.current = uMap;
+                    try { localStorage.setItem('akkar_unstarred_urls_v1', JSON.stringify(uMap)); } catch {}
+                    scheduleCloudSyncRef.current?.();
+                }
 
                 if (isBeingSaved) {
                     setSavedTopIconFlash(true);
@@ -4836,6 +4899,220 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                 }
                 return headers;
             };
+
+            // Automatisk skysynkronisering mot Mac Mini (/api/akkar/state) slik at historikk,
+            // leste artikler, lagrede artikler og mapper aldri forsvinner ved oppdatering eller domenebytte.
+            const buildCloudSyncPayload = () => {
+                const starredMap = {};
+                for (const a of (articlesRef.current || [])) {
+                    if (!a || !a.starred || !a.url) continue;
+                    starredMap[a.url] = {
+                        id: a.id || a.url,
+                        url: a.url,
+                        title: a.title || '',
+                        summary: a.summary || '',
+                        author: a.author || '',
+                        pubDate: a.pubDate || '',
+                        image: a.image || '',
+                        feedId: a.feedId || '',
+                        feedTitle: a.feedTitle || '',
+                        starred: true,
+                        starred_at: a.starred_at || Date.now(),
+                    };
+                }
+                return {
+                    read_urls: readUrlsRef.current || {},
+                    unread_urls: unreadUrlsRef.current || {},
+                    starred_articles: starredMap,
+                    unstarred_urls: unstarredUrlsRef.current || {},
+                    folders: foldersRef.current || [],
+                    folders_updated_at: Number(localStorage.getItem('akkar_folders_updated_at') || 0),
+                    settings: {
+                        streamSettings,
+                        globalStreamSettings,
+                        feedSpecificSettings,
+                        blockedWords,
+                    },
+                    settings_updated_at: Number(localStorage.getItem('akkar_settings_updated_at') || 0),
+                };
+            };
+
+            const applyCloudStateToLocal = (server) => {
+                if (!server || typeof server !== 'object') return;
+                cloudApplyingRef.current = true;
+                try {
+                    const sRead = server.read_urls && typeof server.read_urls === 'object' ? server.read_urls : {};
+                    const sUnread = server.unread_urls && typeof server.unread_urls === 'object' ? server.unread_urls : {};
+                    const mergedRead = { ...(readUrlsRef.current || {}) };
+                    const mergedUnread = { ...(unreadUrlsRef.current || {}) };
+                    for (const [u, ts] of Object.entries(sRead)) {
+                        const t = Number(ts || 0);
+                        if (t > Number(mergedRead[u] || 0) && t >= Number(mergedUnread[u] || 0)) {
+                            mergedRead[u] = t;
+                            if (t > Number(mergedUnread[u] || 0)) delete mergedUnread[u];
+                        }
+                    }
+                    for (const [u, ts] of Object.entries(sUnread)) {
+                        const t = Number(ts || 0);
+                        if (t > Number(mergedUnread[u] || 0)) mergedUnread[u] = t;
+                        if (mergedRead[u] && t >= Number(mergedRead[u] || 0)) delete mergedRead[u];
+                    }
+                    readUrlsRef.current = mergedRead;
+                    unreadUrlsRef.current = mergedUnread;
+                    saveReadUrlsToStorage();
+                    try { localStorage.setItem('akkar_unread_urls_v1', JSON.stringify(mergedUnread)); } catch {}
+
+                    const sStarred = server.starred_articles && typeof server.starred_articles === 'object' ? server.starred_articles : {};
+                    const sUnstarred = server.unstarred_urls && typeof server.unstarred_urls === 'object' ? server.unstarred_urls : {};
+                    const mergedUnstarred = { ...(unstarredUrlsRef.current || {}) };
+                    for (const [u, ts] of Object.entries(sUnstarred)) {
+                        const t = Number(ts || 0);
+                        if (t > Number(mergedUnstarred[u] || 0)) mergedUnstarred[u] = t;
+                    }
+                    unstarredUrlsRef.current = mergedUnstarred;
+                    try { localStorage.setItem('akkar_unstarred_urls_v1', JSON.stringify(mergedUnstarred)); } catch {}
+
+                    setArticles(prev => {
+                        const byUrl = new Map();
+                        const next = prev.map(a => {
+                            if (!a?.url) return a;
+                            let read = Boolean(a.read);
+                            if (mergedRead[a.url]) read = true;
+                            else if (mergedUnread[a.url] && !mergedRead[a.url]) read = false;
+                            let starred = Boolean(a.starred);
+                            let starred_at = a.starred_at || 0;
+                            const srvStar = sStarred[a.url];
+                            const unstarTs = Number(mergedUnstarred[a.url] || 0);
+                            if (srvStar && Number(srvStar.starred_at || 0) >= unstarTs) {
+                                starred = true;
+                                starred_at = Math.max(starred_at, Number(srvStar.starred_at || 0));
+                            } else if (starred && unstarTs > starred_at) {
+                                starred = false;
+                            }
+                            const updated = (read !== a.read || starred !== a.starred || starred_at !== a.starred_at)
+                                ? { ...a, read, starred, starred_at }
+                                : a;
+                            byUrl.set(a.url, updated);
+                            return updated;
+                        });
+                        const missingStarred = [];
+                        for (const [u, srvArt] of Object.entries(sStarred)) {
+                            if (!u || byUrl.has(u)) continue;
+                            const unstarTs = Number(mergedUnstarred[u] || 0);
+                            if (Number(srvArt?.starred_at || 0) < unstarTs) continue;
+                            missingStarred.push({
+                                ...srvArt,
+                                id: srvArt.id || u,
+                                url: u,
+                                read: Boolean(mergedRead[u]),
+                                starred: true,
+                            });
+                        }
+                        return missingStarred.length > 0 ? [...next, ...missingStarred] : next;
+                    });
+
+                    const localFoldersTs = Number(localStorage.getItem('akkar_folders_updated_at') || 0);
+                    if (Array.isArray(server.folders) && server.folders.length > 0 && Number(server.folders_updated_at || 0) > localFoldersTs) {
+                        setFolders(server.folders);
+                        try { localStorage.setItem('akkar_folders_updated_at', String(server.folders_updated_at)); } catch {}
+                    }
+
+                    const localSettingsTs = Number(localStorage.getItem('akkar_settings_updated_at') || 0);
+                    if (server.settings && typeof server.settings === 'object' && Number(server.settings_updated_at || 0) > localSettingsTs) {
+                        if (server.settings.streamSettings) setStreamSettings(server.settings.streamSettings);
+                        if (server.settings.globalStreamSettings) setGlobalStreamSettings(server.settings.globalStreamSettings);
+                        if (server.settings.feedSpecificSettings) setFeedSpecificSettings(server.settings.feedSpecificSettings);
+                        if (Array.isArray(server.settings.blockedWords)) setBlockedWords(server.settings.blockedWords);
+                        try { localStorage.setItem('akkar_settings_updated_at', String(server.settings_updated_at)); } catch {}
+                    }
+                } finally {
+                    setTimeout(() => { cloudApplyingRef.current = false; }, 0);
+                }
+            };
+
+            const pushCloudState = async (keepalive = false) => {
+                if (!cloudHydratedRef.current) return;
+                const cfg = ttsSettingsRef.current;
+                const base = (cfg?.serverUrl || '').replace(/\/+$/, '');
+                if (!base) return;
+                try {
+                    const res = await fetch(`${base}/api/akkar/state`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', ...getTtsHeaders(cfg) },
+                        body: JSON.stringify(buildCloudSyncPayload()),
+                        keepalive: Boolean(keepalive),
+                    });
+                    if (!keepalive && res.ok) {
+                        const merged = await res.json();
+                        applyCloudStateToLocal(merged);
+                    }
+                } catch (e) {
+                    console.warn('Skysynk (push) feilet:', e);
+                }
+            };
+            pushCloudStateRef.current = pushCloudState;
+
+            const scheduleCloudSync = () => {
+                if (!cloudHydratedRef.current) return;
+                if (cloudSyncTimerRef.current) clearTimeout(cloudSyncTimerRef.current);
+                cloudSyncTimerRef.current = setTimeout(() => {
+                    cloudSyncTimerRef.current = null;
+                    pushCloudStateRef.current?.(false);
+                }, 1500);
+            };
+            scheduleCloudSyncRef.current = scheduleCloudSync;
+
+            useEffect(() => {
+                if (!isStorageHydrated) return;
+                let cancelled = false;
+                const syncOnStart = async () => {
+                    const cfg = ttsSettingsRef.current;
+                    const base = (cfg?.serverUrl || '').replace(/\/+$/, '');
+                    if (!base) {
+                        cloudHydratedRef.current = true;
+                        return;
+                    }
+                    try {
+                        const res = await fetch(`${base}/api/akkar/state`, {
+                            headers: getTtsHeaders(cfg),
+                            cache: 'no-store',
+                        });
+                        if (!cancelled && res.ok) {
+                            const serverState = await res.json();
+                            applyCloudStateToLocal(serverState);
+                            cloudHydratedRef.current = true;
+                            // Send sammenslått lokal historikk tilbake til server slik at eldre lokal data (f.eks. fra github.io) blir berget
+                            const hasLocalData = Object.keys(readUrlsRef.current || {}).length > 0 || (articlesRef.current || []).some(a => a?.starred) || (foldersRef.current || []).length > 0;
+                            if (hasLocalData) {
+                                setTimeout(() => pushCloudStateRef.current?.(false), 300);
+                            }
+                        } else {
+                            cloudHydratedRef.current = true;
+                        }
+                    } catch (e) {
+                        console.warn('Skysynk ved oppstart feilet:', e);
+                        cloudHydratedRef.current = true;
+                    }
+                };
+                syncOnStart();
+                const flushCloud = () => {
+                    if (cloudSyncTimerRef.current) {
+                        clearTimeout(cloudSyncTimerRef.current);
+                        cloudSyncTimerRef.current = null;
+                        pushCloudStateRef.current?.(true);
+                    }
+                };
+                const onVis = () => {
+                    if (document.visibilityState === 'hidden') flushCloud();
+                };
+                document.addEventListener('visibilitychange', onVis);
+                window.addEventListener('pagehide', flushCloud);
+                return () => {
+                    cancelled = true;
+                    document.removeEventListener('visibilitychange', onVis);
+                    window.removeEventListener('pagehide', flushCloud);
+                };
+            }, [isStorageHydrated]);
 
             const clearTtsPrefetch = () => {
                 for (const entry of ttsPrefetchRef.current.values()) {
