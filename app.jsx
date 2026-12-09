@@ -8674,8 +8674,8 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                     aria-hidden="true"
                     className={`inline-block bg-current shrink-0 ${className} ${active ? 'akkar-spin' : ''}`}
                     style={{
-                        WebkitMaskImage: 'url(./refresh-fish-icon.png)',
-                        maskImage: 'url(./refresh-fish-icon.png)',
+                        WebkitMaskImage: 'url(./refresh-fish-icon.png?v=21)',
+                        maskImage: 'url(./refresh-fish-icon.png?v=21)',
                         WebkitMaskSize: 'contain',
                         maskSize: 'contain',
                         WebkitMaskRepeat: 'no-repeat',
