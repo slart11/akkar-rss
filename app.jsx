@@ -6285,7 +6285,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                                             <span
                                                 aria-hidden="true"
                                                 className={`w-5 h-5 inline-block bg-current transition-transform duration-300 ${savedTopIconFlash ? 'scale-125' : ''}`}
-                                                style={{ WebkitMaskImage: 'url(./treasure-chest-icon.png)', maskImage: 'url(./treasure-chest-icon.png)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }}
+                                                style={{ WebkitMaskImage: 'url(./treasure-chest-open-icon.png?v=27)', maskImage: 'url(./treasure-chest-open-icon.png?v=27)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }}
                                             />
                                         </span>
                                     </button>
@@ -8822,19 +8822,19 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
 
             if (name === 'bookmark-plus') {
                 return (
-                    <span aria-hidden="true" className={`${className} inline-block bg-current opacity-65 hover:opacity-100 transition-opacity`} style={{ WebkitMaskImage: 'url(./treasure-chest-icon.png)', maskImage: 'url(./treasure-chest-icon.png)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }} />
+                    <span aria-hidden="true" className={`${className} inline-block bg-current opacity-65 hover:opacity-100 transition-opacity`} style={{ WebkitMaskImage: 'url(./treasure-chest-open-icon.png?v=27)', maskImage: 'url(./treasure-chest-open-icon.png?v=27)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }} />
                 );
             }
 
             if (name === 'bookmark-check') {
                 return (
-                    <span aria-hidden="true" className={`${className} inline-block bg-current`} style={{ WebkitMaskImage: 'url(./treasure-chest-open-icon.png)', maskImage: 'url(./treasure-chest-open-icon.png)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }} />
+                    <span aria-hidden="true" className={`${className} inline-block bg-current`} style={{ WebkitMaskImage: 'url(./treasure-chest-open-icon.png?v=27)', maskImage: 'url(./treasure-chest-open-icon.png?v=27)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }} />
                 );
             }
 
             if (name === 'volume-2' || name === 'play') {
                 return (
-                    <img src="./conch-icon.png" alt="" aria-hidden="true" className={`${className} object-contain select-none`} />
+                    <span aria-hidden="true" className={`${className} inline-block bg-current shrink-0 select-none`} style={{ WebkitMaskImage: 'url(./conch-icon.png?v=27)', maskImage: 'url(./conch-icon.png?v=27)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }} />
                 );
             }
 
@@ -8848,7 +8848,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
             }
 
             return (
-                <span aria-hidden="true" className={`${className} inline-block bg-current opacity-65 hover:opacity-100 transition-opacity`} style={{ WebkitMaskImage: 'url(./treasure-chest-icon.png)', maskImage: 'url(./treasure-chest-icon.png)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }} />
+                <span aria-hidden="true" className={`${className} inline-block bg-current opacity-65 hover:opacity-100 transition-opacity`} style={{ WebkitMaskImage: 'url(./treasure-chest-open-icon.png?v=27)', maskImage: 'url(./treasure-chest-open-icon.png?v=27)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }} />
             );
         }
 
