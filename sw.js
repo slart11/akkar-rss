@@ -1,5 +1,5 @@
-const CACHE_NAME = 'akkar-pwa-v27';
-const PRECACHE_ASSETS = ['./app.js?v=27', './icon-512-any.png', './icon-192-any.png', './icon-512.png', './icon-192.png', './starfish-spinner.png', './conch-icon.png?v=27', './treasure-chest-icon.png', './treasure-chest-open-icon.png?v=27', './squid-avatar-icon.png', './folder-wave-icon.png', './anglerfish-light-on.png', './anglerfish-dark-off.png', './refresh-fish-icon.png?v=23', './manifest.webmanifest'];
+const CACHE_NAME = 'akkar-pwa-v28';
+const PRECACHE_ASSETS = ['./app.js?v=28', './icon-512-any.png', './icon-192-any.png', './icon-512.png', './icon-192.png', './starfish-spinner.png', './conch-icon.png?v=27', './treasure-chest-icon.png', './treasure-chest-open-icon.png?v=27', './squid-avatar-icon.png', './folder-wave-icon.png', './anglerfish-light-on.png', './anglerfish-dark-off.png', './refresh-fish-icon.png?v=23', './share-bottle-icon.png?v=28', './search-spyglass-icon.png?v=28', './add-hook-icon.png?v=28', './filter-compass-icon.png?v=28', './read-wave-check-icon.png?v=28', './new-folder-wave-icon.png?v=28', './manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

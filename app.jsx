@@ -6005,7 +6005,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                                     }}
                                     className="p-2 rounded-lg bg-brand-600 text-white border border-brand-700 text-xs font-medium flex flex-col items-center gap-1 hover:bg-brand-700"
                                 >
-                                    <i data-lucide="plus" className="w-4 h-4"></i>
+                                    <span aria-hidden="true" className="w-7 h-7 inline-block bg-current shrink-0 select-none" style={{ WebkitMaskImage: 'url(./add-hook-icon.png?v=28)', maskImage: 'url(./add-hook-icon.png?v=28)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }} />
                                     Legg til
                                 </button>
                             </div>
@@ -6040,7 +6040,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                                     title="Ny mappe"
                                     aria-label="Ny mappe"
                                 >
-                                    <i data-lucide="folder-plus" className="w-4 h-4"></i>
+                                    <span aria-hidden="true" className="w-5 h-5 inline-block bg-current shrink-0 select-none" style={{ WebkitMaskImage: 'url(./new-folder-wave-icon.png?v=28)', maskImage: 'url(./new-folder-wave-icon.png?v=28)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }} />
                                 </button>
                             </div>
                         </div>
@@ -6236,7 +6236,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                                             aria-label="Juster visning og størrelse"
                                             aria-expanded={isSizeMenuOpen}
                                         >
-                                            <i data-lucide="sliders-horizontal" className="w-4 h-4"></i>
+                                            <span aria-hidden="true" className="w-5 h-5 inline-block bg-current shrink-0 select-none" style={{ WebkitMaskImage: 'url(./filter-compass-icon.png?v=28)', maskImage: 'url(./filter-compass-icon.png?v=28)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }} />
                                         </button>
                                     </div>
 
@@ -6301,7 +6301,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                                         title="Skjul artikler med bestemte ord"
                                         aria-label="Skjul artikler med bestemte ord"
                                     >
-                                        <i data-lucide="list-filter" className="w-4 h-4"></i>
+                                        <span aria-hidden="true" className="w-4 h-4 inline-block bg-current shrink-0 select-none" style={{ WebkitMaskImage: 'url(./filter-compass-icon.png?v=28)', maskImage: 'url(./filter-compass-icon.png?v=28)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }} />
                                         {blockedWords.length > 0 && (
                                             <span className="absolute -top-1 -right-1 min-w-4 h-4 px-1 rounded-full bg-accent-500 text-[9px] leading-4 font-bold text-darkbg">
                                                 {blockedWords.length}
@@ -6484,10 +6484,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
 
                                 <div className="max-w-4xl mx-auto mb-2 px-2 sm:px-0">
                                     <div className="relative">
-                                        <i
-                                            data-lucide="search"
-                                            className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-brand-600/60 dark:text-brand-200/60 pointer-events-none"
-                                        ></i>
+                                        <span aria-hidden="true" className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-brand-600/60 dark:text-brand-200/60 pointer-events-none inline-block bg-current shrink-0 select-none" style={{ WebkitMaskImage: 'url(./search-spyglass-icon.png?v=28)', maskImage: 'url(./search-spyglass-icon.png?v=28)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }} />
                                         <input
                                             type="text"
                                             inputMode="search"
@@ -6738,7 +6735,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                                     title="Marker alle lagrede som lest"
                                     aria-label="Marker alle lagrede som lest"
                                 >
-                                    <i data-lucide="check-check" className="w-4 h-4"></i>
+                                    <span aria-hidden="true" className="w-5 h-5 inline-block bg-current shrink-0 select-none" style={{ WebkitMaskImage: 'url(./read-wave-check-icon.png?v=28)', maskImage: 'url(./read-wave-check-icon.png?v=28)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }} />
                                     <span className="text-[9px] leading-none">Alle lest</span>
                                 </button>
 
@@ -8803,20 +8800,13 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
 
             if (name === 'check') {
                 return (
-                    <svg {...common}>
-                        <path d="m20 6-11 11-5-5" />
-                    </svg>
+                    <span aria-hidden="true" className={`${className} inline-block bg-current shrink-0 select-none`} style={{ WebkitMaskImage: 'url(./read-wave-check-icon.png?v=28)', maskImage: 'url(./read-wave-check-icon.png?v=28)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }} />
                 );
             }
 
             if (name === 'share-2') {
                 return (
-                    <svg {...common}>
-                        <circle cx="18" cy="5" r="3" />
-                        <circle cx="6" cy="12" r="3" />
-                        <circle cx="18" cy="19" r="3" />
-                        <path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2" />
-                    </svg>
+                    <span aria-hidden="true" className={`${className} inline-block bg-current shrink-0 select-none`} style={{ WebkitMaskImage: 'url(./share-bottle-icon.png?v=28)', maskImage: 'url(./share-bottle-icon.png?v=28)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }} />
                 );
             }
 
@@ -10863,7 +10853,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                                                 disabled={isResolvingSource}
                                                 className="shrink-0 px-3 py-2 bg-brand-600 hover:bg-brand-700 disabled:opacity-60 text-white rounded-lg text-sm font-semibold flex items-center gap-1.5"
                                             >
-                                                <i data-lucide="search" className="w-4 h-4"></i>
+                                                <span aria-hidden="true" className="w-4 h-4 inline-block bg-current shrink-0 select-none" style={{ WebkitMaskImage: 'url(./search-spyglass-icon.png?v=28)', maskImage: 'url(./search-spyglass-icon.png?v=28)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }} />
                                                 {isResolvingSource ? 'Søker…' : 'Søk'}
                                             </button>
                                         </div>
