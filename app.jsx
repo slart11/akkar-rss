@@ -6704,7 +6704,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                                 </button>
                             </div>
 
-                            <div className="grid grid-cols-5 gap-1.5">
+                            <div className="grid grid-cols-4 gap-1.5">
                                 <button
                                     type="button"
                                     onPointerDown={() => beginSavedActionPress('markRead')}
@@ -6722,25 +6722,6 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                                 >
                                     <span aria-hidden="true" className="w-5 h-5 inline-block bg-current shrink-0 select-none" style={{ WebkitMaskImage: 'url(./read-wave-check-icon.png?v=28)', maskImage: 'url(./read-wave-check-icon.png?v=28)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }} />
                                     <span className="text-[9px] leading-none">Alle lest</span>
-                                </button>
-
-                                <button
-                                    type="button"
-                                    onPointerDown={() => beginSavedActionPress('removeRead')}
-                                    onPointerUp={() => endSavedActionPress('removeRead')}
-                                    onPointerCancel={() => endSavedActionPress('removeRead')}
-                                    onPointerLeave={() => pressedSavedAction === 'removeRead' && endSavedActionPress('removeRead')}
-                                    onClick={removeReadFromSaved}
-                                    className={`h-14 rounded-lg border flex flex-col items-center justify-center gap-1 transition-colors duration-75 ${
-                                        pressedSavedAction === 'removeRead'
-                                            ? 'bg-[#A82151] border-[#7E1335] text-white'
-                                            : 'border-brand-200 dark:border-darkborder bg-white dark:bg-darkcard text-brand-700 dark:text-brand-100 hover:border-brand-400'
-                                    }`}
-                                    title="Fjern alle leste artikler fra Lagret"
-                                    aria-label="Fjern alle leste artikler fra Lagret"
-                                >
-                                    <span aria-hidden="true" className="w-4 h-4 inline-block bg-current shrink-0 select-none" style={{ WebkitMaskImage: 'url(./trash-barrel-icon.png?v=29)', maskImage: 'url(./trash-barrel-icon.png?v=29)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }} />
-                                    <span className="text-[9px] leading-none">Fjern leste</span>
                                 </button>
 
                                 <button
