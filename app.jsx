@@ -6251,22 +6251,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                                         aria-label={activeStreamSettings.hideRead ? 'Skjulte artikler vises ikke' : 'Skjulte artikler vises'}
                                         aria-pressed={!activeStreamSettings.hideRead}
                                     >
-                                        <svg
-                                            viewBox="0 0 24 24"
-                                            className="w-4 h-4"
-                                            aria-hidden="true"
-                                            fill="none"
-                                            stroke="currentColor"
-                                            strokeWidth="2"
-                                            strokeLinecap="round"
-                                            strokeLinejoin="round"
-                                        >
-                                            <path d="M2.06 12.35A10.94 10.94 0 0 1 12 5c4.62 0 8.55 2.87 10.14 6.93a1.4 1.4 0 0 1 0 1.14A10.94 10.94 0 0 1 12 19c-4.62 0-8.55-2.87-10.14-6.93a1.4 1.4 0 0 1 .2-1.72Z" />
-                                            <circle cx="12" cy="12" r="3" />
-                                            {activeStreamSettings.hideRead && (
-                                                <path d="M3 3l18 18" />
-                                            )}
-                                        </svg>
+                                        <span aria-hidden="true" className="w-4 h-4 inline-block bg-current shrink-0 select-none" style={{ WebkitMaskImage: `url(./${activeStreamSettings.hideRead ? 'fish-eye-hide-icon.png' : 'fish-eye-show-icon.png'}?v=30)`, maskImage: `url(./${activeStreamSettings.hideRead ? 'fish-eye-hide-icon.png' : 'fish-eye-show-icon.png'}?v=30)`, WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }} />
                                     </button>
 
                                     <button
@@ -6776,20 +6761,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                                     aria-label={savedPanelHideRead ? 'Vis leste artikler' : 'Skjul leste artikler'}
                                     aria-pressed={savedPanelHideRead}
                                 >
-                                    <svg
-                                        viewBox="0 0 24 24"
-                                        className="w-4 h-4"
-                                        aria-hidden="true"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        strokeWidth="2"
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                    >
-                                        <path d="M2.06 12.35A10.94 10.94 0 0 1 12 5c4.62 0 8.55 2.87 10.14 6.93a1.4 1.4 0 0 1 0 1.14A10.94 10.94 0 0 1 12 19c-4.62 0-8.55-2.87-10.14-6.93a1.4 1.4 0 0 1 .2-1.72Z" />
-                                        <circle cx="12" cy="12" r="3" />
-                                        {savedPanelHideRead && <path d="M3 3l18 18" />}
-                                    </svg>
+                                    <span aria-hidden="true" className="w-4 h-4 inline-block bg-current shrink-0 select-none" style={{ WebkitMaskImage: `url(./${savedPanelHideRead ? 'fish-eye-hide-icon.png' : 'fish-eye-show-icon.png'}?v=30)`, maskImage: `url(./${savedPanelHideRead ? 'fish-eye-hide-icon.png' : 'fish-eye-show-icon.png'}?v=30)`, WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }} />
                                     <span className="text-[9px] leading-none">
                                         {savedPanelHideRead ? 'Vis leste' : 'Skjul leste'}
                                     </span>
