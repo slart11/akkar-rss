@@ -6704,26 +6704,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                                 </button>
                             </div>
 
-                            <div className="grid grid-cols-4 gap-1.5">
-                                <button
-                                    type="button"
-                                    onPointerDown={() => beginSavedActionPress('markRead')}
-                                    onPointerUp={() => endSavedActionPress('markRead')}
-                                    onPointerCancel={() => endSavedActionPress('markRead')}
-                                    onPointerLeave={() => pressedSavedAction === 'markRead' && endSavedActionPress('markRead')}
-                                    onClick={markAllSavedRead}
-                                    className={`h-14 rounded-lg border flex flex-col items-center justify-center gap-1 transition-colors duration-75 ${
-                                        pressedSavedAction === 'markRead'
-                                            ? 'bg-[#A82151] border-[#7E1335] text-white'
-                                            : 'border-brand-200 dark:border-darkborder bg-white dark:bg-darkcard text-brand-700 dark:text-brand-100 hover:border-brand-400'
-                                    }`}
-                                    title="Marker alle lagrede som lest"
-                                    aria-label="Marker alle lagrede som lest"
-                                >
-                                    <span aria-hidden="true" className="w-5 h-5 inline-block bg-current shrink-0 select-none" style={{ WebkitMaskImage: 'url(./read-wave-check-icon.png?v=28)', maskImage: 'url(./read-wave-check-icon.png?v=28)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }} />
-                                    <span className="text-[9px] leading-none">Alle lest</span>
-                                </button>
-
+                            <div className="grid grid-cols-3 gap-1.5">
                                 <button
                                     type="button"
                                     onPointerDown={() => beginSavedActionPress('toggleRead')}
@@ -6764,7 +6745,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                                     aria-label="Tøm alle lagrede artikler"
                                 >
                                     <span aria-hidden="true" className="w-4 h-4 inline-block bg-current shrink-0 select-none" style={{ WebkitMaskImage: 'url(./trash-barrel-icon.png?v=29)', maskImage: 'url(./trash-barrel-icon.png?v=29)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }} />
-                                    <span className="text-[9px] leading-none">Tøm</span>
+                                    <span className="text-[9px] leading-none">Tøm alt</span>
                                 </button>
 
                                 <button
