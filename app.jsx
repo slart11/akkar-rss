@@ -6285,7 +6285,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                                             <span
                                                 aria-hidden="true"
                                                 className={`w-5 h-5 inline-block bg-current transition-transform duration-300 ${savedTopIconFlash ? 'scale-125' : ''}`}
-                                                style={{ WebkitMaskImage: 'url(./treasure-chest-open-icon.png?v=27)', maskImage: 'url(./treasure-chest-open-icon.png?v=27)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }}
+                                                style={{ WebkitMaskImage: 'url(./treasure-chest-open-icon.png?v=29)', maskImage: 'url(./treasure-chest-open-icon.png?v=29)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }}
                                             />
                                         </span>
                                     </button>
@@ -6754,7 +6754,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                                     title="Fjern alle leste artikler fra Lagret"
                                     aria-label="Fjern alle leste artikler fra Lagret"
                                 >
-                                    <i data-lucide="trash-2" className="w-4 h-4"></i>
+                                    <span aria-hidden="true" className="w-4 h-4 inline-block bg-current shrink-0 select-none" style={{ WebkitMaskImage: 'url(./trash-barrel-icon.png?v=29)', maskImage: 'url(./trash-barrel-icon.png?v=29)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }} />
                                     <span className="text-[9px] leading-none">Fjern leste</span>
                                 </button>
 
@@ -6810,7 +6810,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                                     title="Tøm alle lagrede artikler"
                                     aria-label="Tøm alle lagrede artikler"
                                 >
-                                    <i data-lucide="trash" className="w-4 h-4"></i>
+                                    <span aria-hidden="true" className="w-4 h-4 inline-block bg-current shrink-0 select-none" style={{ WebkitMaskImage: 'url(./trash-barrel-icon.png?v=29)', maskImage: 'url(./trash-barrel-icon.png?v=29)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }} />
                                     <span className="text-[9px] leading-none">Tøm</span>
                                 </button>
 
@@ -7637,7 +7637,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                                 }}
                                 className="w-full px-3 py-2 flex items-center gap-2 text-sm text-left text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30"
                             >
-                                <i data-lucide="trash-2" className="w-4 h-4"></i>
+                                <span aria-hidden="true" className="w-4 h-4 inline-block bg-current shrink-0 select-none" style={{ WebkitMaskImage: 'url(./trash-barrel-icon.png?v=29)', maskImage: 'url(./trash-barrel-icon.png?v=29)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }} />
                                 Slett
                             </button>
                         </div>
@@ -8812,13 +8812,13 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
 
             if (name === 'bookmark-plus') {
                 return (
-                    <span aria-hidden="true" className={`${className} inline-block bg-current opacity-65 hover:opacity-100 transition-opacity`} style={{ WebkitMaskImage: 'url(./treasure-chest-open-icon.png?v=27)', maskImage: 'url(./treasure-chest-open-icon.png?v=27)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }} />
+                    <span aria-hidden="true" className={`${className} inline-block bg-current opacity-65 hover:opacity-100 transition-opacity`} style={{ WebkitMaskImage: 'url(./treasure-chest-open-icon.png?v=29)', maskImage: 'url(./treasure-chest-open-icon.png?v=29)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }} />
                 );
             }
 
             if (name === 'bookmark-check') {
                 return (
-                    <span aria-hidden="true" className={`${className} inline-block bg-current`} style={{ WebkitMaskImage: 'url(./treasure-chest-open-icon.png?v=27)', maskImage: 'url(./treasure-chest-open-icon.png?v=27)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }} />
+                    <span aria-hidden="true" className={`${className} inline-block bg-current`} style={{ WebkitMaskImage: 'url(./treasure-chest-open-icon.png?v=29)', maskImage: 'url(./treasure-chest-open-icon.png?v=29)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }} />
                 );
             }
 
@@ -8838,7 +8838,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
             }
 
             return (
-                <span aria-hidden="true" className={`${className} inline-block bg-current opacity-65 hover:opacity-100 transition-opacity`} style={{ WebkitMaskImage: 'url(./treasure-chest-open-icon.png?v=27)', maskImage: 'url(./treasure-chest-open-icon.png?v=27)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }} />
+                <span aria-hidden="true" className={`${className} inline-block bg-current opacity-65 hover:opacity-100 transition-opacity`} style={{ WebkitMaskImage: 'url(./treasure-chest-open-icon.png?v=29)', maskImage: 'url(./treasure-chest-open-icon.png?v=29)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }} />
             );
         }
 
