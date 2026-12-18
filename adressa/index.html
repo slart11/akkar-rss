@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adresseavisen · Eleseus-vurdering</title>
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --subtle: #64748b;
+      --navy: #0f2742;
+      --approved-bg: #ecfdf5;
+      --approved-fg: #047857;
+      --approved-border: #a7f3d0;
+      --blocked-bg: #fef2f2;
+      --blocked-fg: #b91c1c;
+      --blocked-border: #fecaca;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    header {
+      background: var(--navy);
+      color: #fff;
+      padding: 20px 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .header-inner {
+      max-width: 1480px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-kicker {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #93c5fd;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .header-sub {
+      margin-top: 4px;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .controls input,
+    .controls select {
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      padding: 0 12px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .controls input::placeholder { color: #cbd5e1; }
+    .controls select option { color: #0f172a; background: #fff; }
+
+    .controls input:focus,
+    .controls select:focus {
+      border-color: #60a5fa;
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    main {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 20px 24px 48px;
+    }
+
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      main { padding: 16px 14px 36px; }
+      header { padding: 16px 14px; }
+      .columns {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+    }
+
+    .column {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .column-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .column-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 17px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+
+    .pill-approved {
+      background: var(--approved-bg);
+      color: var(--approved-fg);
+      border-color: var(--approved-border);
+    }
+
+    .pill-blocked {
+      background: var(--blocked-bg);
+      color: var(--blocked-fg);
+      border-color: var(--blocked-border);
+    }
+
+    .cards {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      display: grid;
+      grid-template-columns: 148px 1fr;
+      gap: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      box-shadow: var(--shadow);
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-1px);
+      border-color: #cbd5e1;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+    }
+
+    .card.no-image {
+      grid-template-columns: 1fr;
+    }
+
+    @media (max-width: 560px) {
+      .card {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #e2e8f0;
+      align-self: start;
+    }
+
+    .card-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-body {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--subtle);
+    }
+
+    .badge-score {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      border-radius: 6px;
+      padding: 1px 6px;
+      font-weight: 700;
+      font-size: 11px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 17px;
+      line-height: 1.25;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .card-ingress {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--subtle);
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div>
+        <div class="brand-kicker">pskinnes.no/adressa · Eleseus</div>
+        <h1>Adresseavisen – Vurderte artikler</h1>
+        <div class="header-sub" id="updatedInfo">Laster artikler…</div>
+      </div>
+      <div class="controls">
+        <select id="dateFilter" aria-label="Filtrer etter dato">
+          <option value="all">Alle datoer</option>
+        </select>
+        <input id="searchInput" type="search" placeholder="Søk i overskrift eller ingress…" aria-label="Søk i artikler" />
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="stats-bar">
+      <span id="summaryText"></span>
+    </div>
+
+    <div class="columns">
+      <section class="column" aria-labelledby="approvedHeading">
+        <div class="column-header">
+          <h2 class="column-title" id="approvedHeading">Godkjent og pushet</h2>
+          <span class="pill pill-approved" id="approvedCount">0</span>
+        </div>
+        <div class="cards" id="approvedList"></div>
+      </section>
+
+      <section class="column" aria-labelledby="blockedHeading">
+        <div class="column-header">
+          <h2 class="column-title" id="blockedHeading">Blokkert</h2>
+          <span class="pill pill-blocked" id="blockedCount">0</span>
+        </div>
+        <div class="cards" id="blockedList"></div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const state = {
+      approved: [],
+      blocked: [],
+      dates: [],
+      generatedAt: null
+    };
+
+    const dateFilter = document.getElementById('dateFilter');
+    const searchInput = document.getElementById('searchInput');
+    const approvedList = document.getElementById('approvedList');
+    const blockedList = document.getElementById('blockedList');
+    const approvedCount = document.getElementById('approvedCount');
+    const blockedCount = document.getElementById('blockedCount');
+    const updatedInfo = document.getElementById('updatedInfo');
+    const summaryText = document.getElementById('summaryText');
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatDate(iso) {
+      if (!iso) return '';
+      const parts = iso.split('-');
+      if (parts.length !== 3) return iso;
+      return `${parts[2]}.${parts[1]}.${parts[0]}`;
+    }
+
+    function createCardHtml(item, isApproved) {
+      const hasImg = item.imageUrl && /^https?:\/\//i.test(item.imageUrl);
+      const url = item.url && /^https?:\/\//i.test(item.url) ? item.url : '#';
+      const scoreBadge = isApproved && item.score != null
+        ? `<span class="badge-score">Relevans ${escapeHtml(item.score)}/100</span>`
+        : '';
+      const pageLabel = item.page ? `<span>Side ${escapeHtml(item.page)}</span>` : '';
+      const dateLabel = item.date ? `<span>${escapeHtml(formatDate(item.date))}</span>` : '';
+      const editionLabel = item.catalog ? `<span>Utgave ${escapeHtml(item.catalog)}</span>` : '';
+      const ingress = item.ingress || item.summary || item.description || '';
+
+      return `
+        <a class="card ${hasImg ? '' : 'no-image'}" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">
+          ${hasImg ? `
+            <div class="card-thumb">
+              <img src="${escapeHtml(item.imageUrl)}" alt="${escapeHtml(item.title)}" loading="lazy" />
+            </div>
+          ` : ''}
+          <div class="card-body">
+            <div class="card-meta">
+              ${dateLabel}
+              ${editionLabel}
+              ${pageLabel}
+              ${scoreBadge}
+            </div>
+            <h3 class="card-title">${escapeHtml(item.title || 'Uten tittel')}</h3>
+            ${ingress ? `<p class="card-ingress">${escapeHtml(ingress)}</p>` : ''}
+          </div>
+        </a>
+      `;
+    }
+
+    function render() {
+      const selectedDate = dateFilter.value;
+      const q = searchInput.value.trim().toLowerCase();
+
+      const filterFn = (item) => {
+        if (selectedDate !== 'all' && item.date !== selectedDate) return false;
+        if (!q) return true;
+        const hay = `${item.title || ''} ${item.ingress || ''} ${item.summary || ''} ${item.description || ''}`.toLowerCase();
+        return hay.includes(q);
+      };
+
+      const appFiltered = state.approved.filter(filterFn);
+      const blkFiltered = state.blocked.filter(filterFn);
+
+      approvedCount.textContent = appFiltered.length;
+      blockedCount.textContent = blkFiltered.length;
+      summaryText.textContent = `Viser ${appFiltered.length} godkjente og ${blkFiltered.length} blokkerte artikler`;
+
+      approvedList.innerHTML = appFiltered.length
+        ? appFiltered.map((x) => createCardHtml(x, true)).join('')
+        : '<div class="empty">Ingen godkjente artikler matcher filteret.</div>';
+
+      blockedList.innerHTML = blkFiltered.length
+        ? blkFiltered.map((x) => createCardHtml(x, false)).join('')
+        : '<div class="empty">Ingen blokkerte artikler matcher filteret.</div>';
+    }
+
+    async function load() {
+      try {
+        const res = await fetch('./articles.json?t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+
+        state.approved = Array.isArray(data.approved) ? data.approved : [];
+        state.blocked = Array.isArray(data.blocked) ? data.blocked : [];
+        state.generatedAt = data.generated_at || null;
+
+        const dateSet = new Set([
+          ...state.approved.map((x) => x.date).filter(Boolean),
+          ...state.blocked.map((x) => x.date).filter(Boolean)
+        ]);
+        state.dates = Array.from(dateSet).sort((a, b) => b.localeCompare(a));
+
+        for (const d of state.dates) {
+          const opt = document.createElement('option');
+          opt.value = d;
+          opt.textContent = formatDate(d);
+          dateFilter.appendChild(opt);
+        }
+
+        if (state.generatedAt) {
+          const dt = new Date(state.generatedAt);
+          updatedInfo.textContent = `Sist oppdatert ${dt.toLocaleString('nb-NO')} · ${state.dates.length} utgaver`;
+        } else {
+          updatedInfo.textContent = `${state.dates.length} utgaver lastet`;
+        }
+
+        render();
+      } catch (err) {
+        updatedInfo.textContent = 'Kunne ikke laste artikler';
+        approvedList.innerHTML = `<div class="empty">Feil ved lasting: ${escapeHtml(err.message)}</div>`;
+      }
+    }
+
+    dateFilter.addEventListener('change', render);
+    searchInput.addEventListener('input', render);
+    load();
+  </script>
+</body>
+</html>
