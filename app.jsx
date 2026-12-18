@@ -9205,11 +9205,10 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                         else ballY = 0;
                     }
                     const ballScale = isGearEngaged ? 1.18 : 1;
-                    const rollDeg = Math.round(clamped * 2.4 + ballY * 2);
                     gearBallRef.current.style.transition = (animate || isGearEngaged)
                         ? 'transform 140ms cubic-bezier(0.34, 1.56, 0.64, 1)'
                         : 'none';
-                    gearBallRef.current.style.transform = `translate3d(${ballX}px, ${ballY}px, 0) scale(${ballScale}) rotate(${rollDeg}deg)`;
+                    gearBallRef.current.style.transform = `translate3d(${ballX}px, ${ballY}px, 0) scale(${ballScale})`;
                 }
             };
 
