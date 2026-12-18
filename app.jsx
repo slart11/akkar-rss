@@ -9205,10 +9205,11 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                         else ballY = 0;
                     }
                     const ballScale = isGearEngaged ? 1.18 : 1;
+                    const rollDeg = Math.round(clamped * 2.4 + ballY * 2);
                     gearBallRef.current.style.transition = (animate || isGearEngaged)
                         ? 'transform 140ms cubic-bezier(0.34, 1.56, 0.64, 1)'
                         : 'none';
-                    gearBallRef.current.style.transform = `translate3d(${ballX}px, ${ballY}px, 0) scale(${ballScale})`;
+                    gearBallRef.current.style.transform = `translate3d(${ballX}px, ${ballY}px, 0) scale(${ballScale}) rotate(${rollDeg}deg)`;
                 }
             };
 
@@ -9396,11 +9397,22 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                             <span className="absolute left-6 -translate-x-1/2 -translate-y-1/2 top-[22%] w-2 h-2 rounded-full bg-white/45"></span>
                             <span className="absolute left-6 -translate-x-1/2 -translate-y-1/2 top-1/2 w-2.5 h-2.5 rounded-full bg-white/60"></span>
                             <span className="absolute left-6 -translate-x-1/2 -translate-y-1/2 top-[78%] w-2 h-2 rounded-full bg-white/45"></span>
-                            {/* Synlig kule som følger fingeren langs sporet */}
+                            {/* Synlig kråkebolle-kule som følger fingeren langs sporet */}
                             <div
                                 ref={gearBallRef}
-                                className="relative z-10 w-3.5 h-3.5 rounded-full bg-[#f0cf74] border-[1.5px] border-white shadow-[0_0_10px_rgba(240,207,116,0.9)]"
-                                style={{ transform: 'translate3d(112px, 0, 0)' }}
+                                aria-hidden="true"
+                                className="relative z-10 w-5 h-5 bg-[#f0cf74] drop-shadow-[0_0_8px_rgba(240,207,116,0.9)] select-none"
+                                style={{
+                                    transform: 'translate3d(112px, 0, 0)',
+                                    WebkitMaskImage: 'url(./sea-urchin-icon.png?v=44)',
+                                    maskImage: 'url(./sea-urchin-icon.png?v=44)',
+                                    WebkitMaskSize: 'contain',
+                                    maskSize: 'contain',
+                                    WebkitMaskRepeat: 'no-repeat',
+                                    maskRepeat: 'no-repeat',
+                                    WebkitMaskPosition: 'center',
+                                    maskPosition: 'center',
+                                }}
                             ></div>
                         </div>
 
