@@ -6236,7 +6236,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                                             aria-label="Juster visning og størrelse"
                                             aria-expanded={isSizeMenuOpen}
                                         >
-                                            <span aria-hidden="true" className="w-5 h-5 inline-block bg-current shrink-0 select-none" style={{ WebkitMaskImage: 'url(./filter-compass-icon.png?v=28)', maskImage: 'url(./filter-compass-icon.png?v=28)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }} />
+                                            <span aria-hidden="true" className="w-5 h-5 inline-block bg-current shrink-0 select-none" style={{ WebkitMaskImage: 'url(./rope-sliders-icon.png?v=33)', maskImage: 'url(./rope-sliders-icon.png?v=33)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }} />
                                         </button>
                                     </div>
 
