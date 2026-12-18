@@ -8682,12 +8682,20 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
             }
             if (name === 'anchor') {
                 return (
-                    <svg {...common}>
-                        <circle cx="12" cy="5" r="2.2" />
-                        <path d="M12 7.2V20.5M8.5 10.5h7" />
-                        <path d="M5 13.5c0 4.2 3.1 7 7 7s7-2.8 7-7" />
-                        <path d="M3.5 14.5l1.5-1.5 1.7 1.3M20.5 14.5L19 13l-1.7 1.3" />
-                    </svg>
+                    <span
+                        aria-hidden="true"
+                        className={`${className} inline-block bg-current shrink-0 select-none`}
+                        style={{
+                            WebkitMaskImage: 'url(./anchor-icon.png?v=36)',
+                            maskImage: 'url(./anchor-icon.png?v=36)',
+                            WebkitMaskSize: 'contain',
+                            maskSize: 'contain',
+                            WebkitMaskRepeat: 'no-repeat',
+                            maskRepeat: 'no-repeat',
+                            WebkitMaskPosition: 'center',
+                            maskPosition: 'center',
+                        }}
+                    />
                 );
             }
             if (name === 'sun-wave') {
