@@ -8965,27 +8965,6 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                                     {article.feedTitle || 'RSS'}
                                 </div>
 
-                                {onSpeak && (
-                                    <button
-                                        type="button"
-                                        onClick={(e) => {
-                                            e.stopPropagation();
-                                            onSpeak(e);
-                                        }}
-                                        className={`absolute top-1/2 right-11 -translate-y-1/2 w-8 h-8 rounded-lg border flex items-center justify-center transition-colors ${
-                                            isTtsActive
-                                                ? 'bg-brand-600 border-brand-500 text-white'
-                                                : isTtsCached
-                                                    ? 'bg-white dark:bg-slate-500/40 border-brand-300 dark:border-slate-300/50 text-brand-700 dark:text-white hover:bg-brand-50 dark:hover:bg-slate-500/55'
-                                                    : 'bg-brand-200/75 dark:bg-black/45 border-brand-300/70 dark:border-white/10 text-brand-700/75 dark:text-brand-400/75 hover:bg-brand-200 dark:hover:bg-black/60'
-                                        }`}
-                                        title={isTtsPlaying ? 'Pause opplesing' : isTtsCached ? 'Klar til avspilling (ferdig generert)' : 'Ikke ferdig prosessert ennå'}
-                                        aria-label={isTtsPlaying ? 'Pause opplesing' : 'Les opp artikkel'}
-                                    >
-                                        <ArticleActionIcon name={isTtsPlaying ? 'pause' : 'play'} className={`w-5 h-5 ${isTtsLoading ? 'animate-pulse' : ''}`} />
-                                    </button>
-                                )}
-
                                 <button
                                     type="button"
                                     onClick={(e) => {
@@ -9058,27 +9037,6 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                                     </p>
 
                                     <div className="flex absolute right-2 bottom-2 z-20 items-center gap-1.5">
-                                        {onSpeak && (
-                                            <button
-                                                type="button"
-                                                onClick={(e) => {
-                                                    e.stopPropagation();
-                                                    onSpeak(e);
-                                                }}
-                                                className={`w-8 h-8 rounded-lg border shadow-sm flex items-center justify-center transition-colors ${
-                                                    isTtsActive
-                                                        ? 'bg-brand-600 border-brand-600 text-white'
-                                                        : isTtsCached
-                                                            ? 'bg-white dark:bg-slate-500/40 border-brand-300 dark:border-slate-300/50 text-brand-700 dark:text-white hover:border-brand-400 dark:hover:bg-slate-500/55'
-                                                            : 'bg-brand-200/75 dark:bg-black/45 border-brand-300/70 dark:border-white/10 text-brand-700/75 dark:text-brand-400/75 hover:border-brand-400 dark:hover:bg-black/60'
-                                                }`}
-                                                title={isTtsPlaying ? 'Pause opplesing' : isTtsCached ? 'Klar til avspilling (ferdig generert)' : 'Ikke ferdig prosessert ennå'}
-                                                aria-label={isTtsPlaying ? 'Pause opplesing' : 'Les opp artikkel'}
-                                            >
-                                                <ArticleActionIcon name={isTtsPlaying ? 'pause' : 'play'} className={`w-5 h-5 ${isTtsLoading ? 'animate-pulse' : ''}`} />
-                                            </button>
-                                        )}
-
                                         <button
                                             type="button"
                                             onClick={(e) => {
@@ -9233,12 +9191,12 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                     setSwipeActionActive('read');
                 } else if (clamped <= GEAR_ENGAGE_X) {
                     const dyGear = gearVerticalRef.current;
-                    if (dyGear <= -GEAR_SHIFT_Y && onSpeak) {
-                        setSwipeActionActive('speak');
+                    if (dyGear <= -GEAR_SHIFT_Y) {
+                        setSwipeActionActive('share');
                     } else if (dyGear >= GEAR_SHIFT_Y) {
                         setSwipeActionActive('save');
                     } else {
-                        setSwipeActionActive('share');
+                        setSwipeActionActive(onSpeak ? 'speak' : 'share');
                     }
                 } else {
                     setSwipeActionActive(null);
@@ -9438,6 +9396,23 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                         </div>
 
                         <div className="flex-1 flex flex-col items-stretch divide-y divide-white/15">
+                            <button
+                                ref={shareActionButtonRef}
+                                type="button"
+                                onClick={(e) => {
+                                    e.stopPropagation();
+                                    shareArticle?.();
+                                    settleSwipePosition(0);
+                                    setSwipeActionActive(null);
+                                }}
+                                className="flex-1 text-white flex items-center justify-start gap-1.5 text-[11px] font-semibold transition-all duration-100 outline-none focus:outline-none px-2"
+                                style={{ backgroundColor: ACTION_RED, WebkitTapHighlightColor: 'transparent' }}
+                                aria-label="Del artikkel"
+                            >
+                                <ArticleActionIcon name="share-2" className="w-4 h-4 shrink-0" />
+                                <span className="truncate">Dele</span>
+                            </button>
+
                             {onSpeak && (
                                 <button
                                     ref={speakActionButtonRef}
@@ -9456,23 +9431,6 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                                     <span className="truncate">Lyd</span>
                                 </button>
                             )}
-
-                            <button
-                                ref={shareActionButtonRef}
-                                type="button"
-                                onClick={(e) => {
-                                    e.stopPropagation();
-                                    shareArticle?.();
-                                    settleSwipePosition(0);
-                                    setSwipeActionActive(null);
-                                }}
-                                className="flex-1 text-white flex items-center justify-start gap-1.5 text-[11px] font-semibold transition-all duration-100 outline-none focus:outline-none px-2"
-                                style={{ backgroundColor: ACTION_RED, WebkitTapHighlightColor: 'transparent' }}
-                                aria-label="Del artikkel"
-                            >
-                                <ArticleActionIcon name="share-2" className="w-4 h-4 shrink-0" />
-                                <span className="truncate">Dele</span>
-                            </button>
 
                             <button
                                 ref={saveActionButtonRef}
@@ -9618,27 +9576,6 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                             </p>
 
                             <div className="flex justify-end items-center gap-1.5 mt-3">
-                                {onSpeak && (
-                                    <button
-                                        type="button"
-                                        onClick={(e) => {
-                                            e.stopPropagation();
-                                            onSpeak(e);
-                                        }}
-                                        className={`w-8 h-8 rounded-lg border flex items-center justify-center transition-colors ${
-                                            isTtsActive
-                                                ? 'bg-brand-600 border-brand-500 text-white'
-                                                : isTtsCached
-                                                    ? 'bg-white dark:bg-slate-500/40 border-brand-300 dark:border-slate-300/50 text-brand-700 dark:text-white hover:border-brand-400 dark:hover:bg-slate-500/55'
-                                                    : 'bg-brand-200/75 dark:bg-black/45 border-brand-300/70 dark:border-white/10 text-brand-700/75 dark:text-brand-400/75 hover:border-brand-400 dark:hover:bg-black/60'
-                                        }`}
-                                        title={isTtsPlaying ? 'Pause opplesing' : isTtsCached ? 'Klar til avspilling (ferdig generert)' : 'Ikke ferdig prosessert ennå'}
-                                        aria-label={isTtsPlaying ? 'Pause opplesing' : 'Les opp artikkel'}
-                                    >
-                                        <ArticleActionIcon name={isTtsPlaying ? 'pause' : 'play'} className={`w-5 h-5 ${isTtsLoading ? 'animate-pulse' : ''}`} />
-                                    </button>
-                                )}
-
                                 <button
                                     type="button"
                                     onClick={(e) => {
@@ -9727,27 +9664,6 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                     </div>
 
                     <div className="flex absolute right-3 bottom-3 z-20 items-center gap-1.5">
-                        {onSpeak && (
-                            <button
-                                type="button"
-                                onClick={(e) => {
-                                    e.stopPropagation();
-                                    onSpeak(e);
-                                }}
-                                className={`w-9 h-9 rounded-lg backdrop-blur-sm border flex items-center justify-center transition-colors ${
-                                    isTtsActive
-                                        ? 'bg-brand-600 border-brand-500 text-white'
-                                        : isTtsCached
-                                            ? 'bg-white/30 border-white/60 text-white hover:bg-white/40'
-                                            : 'bg-black/70 border-white/15 text-white/65 hover:bg-black/85 hover:text-white'
-                                }`}
-                                title={isTtsPlaying ? 'Pause opplesing' : isTtsCached ? 'Klar til avspilling (ferdig generert)' : 'Ikke ferdig prosessert ennå'}
-                                aria-label={isTtsPlaying ? 'Pause opplesing' : 'Les opp artikkel'}
-                            >
-                                <ArticleActionIcon name={isTtsPlaying ? 'pause' : 'play'} className={`w-5 h-5 ${isTtsLoading ? 'animate-pulse' : ''}`} />
-                            </button>
-                        )}
-
                         <button
                             type="button"
                             onClick={(e) => {
