@@ -445,7 +445,7 @@ const { useState, useEffect, useMemo, useRef } = React;
                 id: UNGROUPED_FOLDER_ID,
                 name: 'Løse strømmer',
                 feeds: [
-                    { id: 'feed-brark-utvalg', title: 'BRaRK', url: 'https://tts.autobot.no/api/brark.rss', icon: 'rss' },
+                    { id: 'feed-brark-utvalg', title: 'BRaRK', url: 'https://tts.autobot.no/api/brark.rss?include=Arbeidsliv%2CEnergi%2CEuropa+og+EU%2CForskning+og+vitenskap%2CForsvar+og+sikkerhet%2CHistorie+og+arkeologi%2CKlima+og+milj%C3%B8%2CKriminalitet+og+vold%2CN%C3%A6ringsliv+og+%C3%B8konomi%2CTeknologi%2CUSA%2CUkraina%2CUtenriks&exclude=Agurknytt+og+gladsaker%2CPersonlig+helse%2CSport%2CTriste+enkeltskjebner%2CUnderholdning+og+kjendiser', icon: 'rss' },
                     { id: 'feed-adresseavisen-eleseus', title: 'Adresseavisen (Utvalg)', url: 'https://slart11.github.io/akkar-rss/adresseavisen-eleseus.rss', icon: 'rss' },
                     { id: 'feed-ino-tu', title: 'TU.no', url: 'https://www.tu.no/rss/', icon: 'rss' },
                     { id: 'feed-ino-ars', title: 'Ars Technica', url: 'https://feeds.arstechnica.com/arstechnica/index', icon: 'rss' },
@@ -1425,7 +1425,7 @@ const { useState, useEffect, useMemo, useRef } = React;
                                     (f.feeds || []).some(feed => (feed.url || '').toLowerCase().includes('/api/brark.rss'))
                                 );
                                 if (!hasBrark) {
-                                    const brarkFeed = { id: 'feed-brark-utvalg', title: 'BRaRK', url: 'https://tts.autobot.no/api/brark.rss', icon: 'rss' };
+                                    const brarkFeed = { id: 'feed-brark-utvalg', title: 'BRaRK', url: 'https://tts.autobot.no/api/brark.rss?include=Arbeidsliv%2CEnergi%2CEuropa+og+EU%2CForskning+og+vitenskap%2CForsvar+og+sikkerhet%2CHistorie+og+arkeologi%2CKlima+og+milj%C3%B8%2CKriminalitet+og+vold%2CN%C3%A6ringsliv+og+%C3%B8konomi%2CTeknologi%2CUSA%2CUkraina%2CUtenriks&exclude=Agurknytt+og+gladsaker%2CPersonlig+helse%2CSport%2CTriste+enkeltskjebner%2CUnderholdning+og+kjendiser', icon: 'rss' };
                                     const hasUngrouped = nextFolders.some(f => f.id === UNGROUPED_FOLDER_ID);
                                     nextFolders = hasUngrouped
                                         ? nextFolders.map(f => f.id === UNGROUPED_FOLDER_ID ? { ...f, feeds: [brarkFeed, ...(f.feeds || [])] } : f)
