@@ -5947,7 +5947,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                             <div className="flex items-center justify-between gap-3">
                                 <div className="flex items-center gap-3 min-w-0">
                                     <div className="w-12 h-12 rounded-full bg-darkcard text-accent-300 border-2 border-accent-500/50 flex items-center justify-center shrink-0">
-                                        <span className="w-9 h-9 inline-block bg-current shrink-0" aria-hidden="true" style={{ WebkitMaskImage: 'url(./squid-avatar-icon.png)', maskImage: 'url(./squid-avatar-icon.png)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }} />
+                                        <span className="w-10 h-10 inline-block bg-current shrink-0" aria-hidden="true" style={{ WebkitMaskImage: 'url(./squid-avatar-icon.png)', maskImage: 'url(./squid-avatar-icon.png)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }} />
                                     </div>
                                     <div className="min-w-0">
                                         <div className="font-bold text-brand-900 dark:text-white truncate">Min konto</div>
@@ -5973,7 +5973,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                                     onClick={() => refreshAllFeeds(false, false)}
                                     className="p-2 rounded-lg bg-white dark:bg-darkcard border border-brand-100 dark:border-darkborder text-xs font-medium flex flex-col items-center gap-1 hover:border-brand-400"
                                 >
-                                    <SwimmingFishRefreshIcon active={isRefreshing} className="w-7 h-7" />
+                                    <SwimmingFishRefreshIcon active={isRefreshing} className="w-8 h-8" />
                                     Oppdater
                                 </button>
 
@@ -5982,7 +5982,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                                     className="p-2 rounded-lg bg-white dark:bg-darkcard border border-brand-100 dark:border-darkborder text-xs font-medium flex flex-col items-center gap-1 hover:border-brand-400"
                                 >
                                     <span
-                                        className="w-9 h-7 inline-block bg-current shrink-0"
+                                        className="w-10 h-8 inline-block bg-current shrink-0"
                                         aria-hidden="true"
                                         style={{
                                             WebkitMaskImage: `url(${darkMode ? './anglerfish-light-on.png' : './anglerfish-dark-off.png'})`,
@@ -6005,7 +6005,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                                     }}
                                     className="p-2 rounded-lg bg-brand-600 text-white border border-brand-700 text-xs font-medium flex flex-col items-center gap-1 hover:bg-brand-700"
                                 >
-                                    <span aria-hidden="true" className="w-7 h-7 inline-block bg-current shrink-0 select-none" style={{ WebkitMaskImage: 'url(./add-hook-icon.png?v=28)', maskImage: 'url(./add-hook-icon.png?v=28)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }} />
+                                    <span aria-hidden="true" className="w-8 h-8 inline-block bg-current shrink-0 select-none" style={{ WebkitMaskImage: 'url(./add-hook-icon.png?v=28)', maskImage: 'url(./add-hook-icon.png?v=28)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }} />
                                     Legg til
                                 </button>
                             </div>
@@ -6031,7 +6031,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                                     title="Opplesing (NB-TTS) og auto-henting per feed"
                                     aria-label="Opplesing (NB-TTS) og auto-henting per feed"
                                 >
-                                    <ArticleActionIcon name="volume-2" className="w-4 h-4" />
+                                    <ArticleActionIcon name="volume-2" className="w-5 h-5" />
                                 </button>
 
                                 <button
@@ -6040,7 +6040,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                                     title="Ny mappe"
                                     aria-label="Ny mappe"
                                 >
-                                    <span aria-hidden="true" className="w-5 h-5 inline-block bg-current shrink-0 select-none" style={{ WebkitMaskImage: 'url(./new-folder-wave-icon.png?v=28)', maskImage: 'url(./new-folder-wave-icon.png?v=28)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }} />
+                                    <span aria-hidden="true" className="w-6 h-6 inline-block bg-current shrink-0 select-none" style={{ WebkitMaskImage: 'url(./new-folder-wave-icon.png?v=28)', maskImage: 'url(./new-folder-wave-icon.png?v=28)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }} />
                                 </button>
                             </div>
                         </div>
@@ -6101,7 +6101,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                                 title="Innstillinger"
                                 aria-label="Innstillinger"
                             >
-                                <NauticalIcon name="helm" className="w-5 h-5 shrink-0 transition-transform duration-300 group-hover:rotate-45" />
+                                <NauticalIcon name="helm" className="w-6 h-6 shrink-0 transition-transform duration-300 group-hover:rotate-45" />
                                 <span>Innstillinger</span>
                             </button>
                         </div>
@@ -6236,7 +6236,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                                             aria-label="Juster visning og størrelse"
                                             aria-expanded={isSizeMenuOpen}
                                         >
-                                            <span aria-hidden="true" className="w-5 h-5 inline-block bg-current shrink-0 select-none" style={{ WebkitMaskImage: 'url(./rope-sliders-icon.png?v=33)', maskImage: 'url(./rope-sliders-icon.png?v=33)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }} />
+                                            <span aria-hidden="true" className="w-7 h-6 inline-block bg-current shrink-0 select-none" style={{ WebkitMaskImage: 'url(./rope-sliders-icon.png?v=33)', maskImage: 'url(./rope-sliders-icon.png?v=33)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }} />
                                         </button>
                                     </div>
 
@@ -6251,7 +6251,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                                         aria-label={activeStreamSettings.hideRead ? 'Skjulte artikler vises ikke' : 'Skjulte artikler vises'}
                                         aria-pressed={!activeStreamSettings.hideRead}
                                     >
-                                        <span aria-hidden="true" className="w-4 h-4 inline-block bg-current shrink-0 select-none" style={{ WebkitMaskImage: `url(./${activeStreamSettings.hideRead ? 'fish-eye-hide-icon.png' : 'fish-eye-show-icon.png'}?v=30)`, maskImage: `url(./${activeStreamSettings.hideRead ? 'fish-eye-hide-icon.png' : 'fish-eye-show-icon.png'}?v=30)`, WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }} />
+                                        <span aria-hidden="true" className="w-6 h-6 inline-block bg-current shrink-0 select-none" style={{ WebkitMaskImage: `url(./${activeStreamSettings.hideRead ? 'fish-eye-hide-icon.png' : 'fish-eye-show-icon.png'}?v=30)`, maskImage: `url(./${activeStreamSettings.hideRead ? 'fish-eye-hide-icon.png' : 'fish-eye-show-icon.png'}?v=30)`, WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }} />
                                     </button>
 
                                     <button
@@ -6266,10 +6266,10 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                                         aria-label={showReadLaterOnly ? 'Lukk Lagret' : 'Åpne Lagret'}
                                         aria-expanded={showReadLaterOnly}
                                     >
-                                        <span className="w-5 h-5 inline-flex items-center justify-center" style={{ color: savedTopIconFlash ? '#FFD84D' : 'inherit' }}>
+                                        <span className="w-6 h-6 inline-flex items-center justify-center" style={{ color: savedTopIconFlash ? '#FFD84D' : 'inherit' }}>
                                             <span
                                                 aria-hidden="true"
-                                                className={`w-5 h-5 inline-block bg-current transition-transform duration-300 ${savedTopIconFlash ? 'scale-125' : ''}`}
+                                                className={`w-6 h-6 inline-block bg-current transition-transform duration-300 ${savedTopIconFlash ? 'scale-125' : ''}`}
                                                 style={{ WebkitMaskImage: 'url(./treasure-chest-open-icon.png?v=29)', maskImage: 'url(./treasure-chest-open-icon.png?v=29)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }}
                                             />
                                         </span>
@@ -6286,7 +6286,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                                         title="Skjul artikler med bestemte ord"
                                         aria-label="Skjul artikler med bestemte ord"
                                     >
-                                        <span aria-hidden="true" className="w-4 h-4 inline-block bg-current shrink-0 select-none" style={{ WebkitMaskImage: 'url(./filter-compass-icon.png?v=28)', maskImage: 'url(./filter-compass-icon.png?v=28)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }} />
+                                        <span aria-hidden="true" className="w-6 h-6 inline-block bg-current shrink-0 select-none" style={{ WebkitMaskImage: 'url(./filter-compass-icon.png?v=28)', maskImage: 'url(./filter-compass-icon.png?v=28)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }} />
                                         {blockedWords.length > 0 && (
                                             <span className="absolute -top-1 -right-1 min-w-4 h-4 px-1 rounded-full bg-accent-500 text-[9px] leading-4 font-bold text-darkbg">
                                                 {blockedWords.length}
@@ -6469,7 +6469,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
 
                                 <div className="max-w-4xl mx-auto mb-2 px-2 sm:px-0">
                                     <div className="relative">
-                                        <span aria-hidden="true" className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-brand-600/60 dark:text-brand-200/60 pointer-events-none inline-block bg-current shrink-0 select-none" style={{ WebkitMaskImage: 'url(./search-spyglass-icon.png?v=28)', maskImage: 'url(./search-spyglass-icon.png?v=28)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }} />
+                                        <span aria-hidden="true" className="absolute left-2.5 top-1/2 -translate-y-1/2 w-5 h-5 text-brand-600/60 dark:text-brand-200/60 pointer-events-none inline-block bg-current shrink-0 select-none" style={{ WebkitMaskImage: 'url(./search-spyglass-icon.png?v=28)', maskImage: 'url(./search-spyglass-icon.png?v=28)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }} />
                                         <input
                                             type="text"
                                             inputMode="search"
@@ -6723,7 +6723,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                                     aria-label={savedPanelHideRead ? 'Vis leste artikler' : 'Skjul leste artikler'}
                                     aria-pressed={savedPanelHideRead}
                                 >
-                                    <span aria-hidden="true" className="w-4 h-4 inline-block bg-current shrink-0 select-none" style={{ WebkitMaskImage: `url(./${savedPanelHideRead ? 'fish-eye-hide-icon.png' : 'fish-eye-show-icon.png'}?v=30)`, maskImage: `url(./${savedPanelHideRead ? 'fish-eye-hide-icon.png' : 'fish-eye-show-icon.png'}?v=30)`, WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }} />
+                                    <span aria-hidden="true" className="w-6 h-6 inline-block bg-current shrink-0 select-none" style={{ WebkitMaskImage: `url(./${savedPanelHideRead ? 'fish-eye-hide-icon.png' : 'fish-eye-show-icon.png'}?v=30)`, maskImage: `url(./${savedPanelHideRead ? 'fish-eye-hide-icon.png' : 'fish-eye-show-icon.png'}?v=30)`, WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }} />
                                     <span className="text-[9px] leading-none">
                                         {savedPanelHideRead ? 'Vis leste' : 'Skjul leste'}
                                     </span>
@@ -6744,7 +6744,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                                     title="Tøm alle lagrede artikler"
                                     aria-label="Tøm alle lagrede artikler"
                                 >
-                                    <span aria-hidden="true" className="w-4 h-4 inline-block bg-current shrink-0 select-none" style={{ WebkitMaskImage: 'url(./trash-barrel-icon.png?v=29)', maskImage: 'url(./trash-barrel-icon.png?v=29)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }} />
+                                    <span aria-hidden="true" className="w-6 h-6 inline-block bg-current shrink-0 select-none" style={{ WebkitMaskImage: 'url(./trash-barrel-icon.png?v=29)', maskImage: 'url(./trash-barrel-icon.png?v=29)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }} />
                                     <span className="text-[9px] leading-none">Tøm alt</span>
                                 </button>
 
@@ -6763,7 +6763,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                                     title="Del en lenke til alle lagrede artikler"
                                     aria-label="Del en lenke til alle lagrede artikler"
                                 >
-                                    <ArticleActionIcon name="share-2" className="w-4 h-4" />
+                                    <ArticleActionIcon name="share-2" className="w-5 h-5" />
                                     <span className="text-[9px] leading-none">Del</span>
                                 </button>
                             </div>
@@ -6829,7 +6829,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                         title="Åpne meny"
                         aria-label="Åpne meny"
                     >
-                        <NauticalIcon name="waves-menu" className="w-6 h-6" />
+                        <NauticalIcon name="waves-menu" className="w-7 h-7" />
                     </button>
 
                     {/* Uttrekkbar meny */}
@@ -6854,7 +6854,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                         title="Marker alle artikler i denne strømmen som lest og gå videre"
                         aria-label="Marker alle artikler i denne strømmen som lest og gå videre"
                     >
-                        <NauticalIcon name="anchor" className="w-6 h-6" />
+                        <NauticalIcon name="anchor" className="w-7 h-7" />
                     </button>
 
                     {undoReadSnapshot && (
@@ -7484,7 +7484,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                                                 : 'text-brand-900 dark:text-white'
                                         }`}
                                     >
-                                        <ArticleActionIcon name="volume-2" className="w-4 h-4 shrink-0" />
+                                        <ArticleActionIcon name="volume-2" className="w-5 h-5 shrink-0" />
                                         <span className="truncate flex-1">
                                             {isAutoTts ? 'Auto-TTS: På' : 'Klargjør automatisk'}
                                         </span>
@@ -7571,7 +7571,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                                 }}
                                 className="w-full px-3 py-2 flex items-center gap-2 text-sm text-left text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30"
                             >
-                                <span aria-hidden="true" className="w-4 h-4 inline-block bg-current shrink-0 select-none" style={{ WebkitMaskImage: 'url(./trash-barrel-icon.png?v=29)', maskImage: 'url(./trash-barrel-icon.png?v=29)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }} />
+                                <span aria-hidden="true" className="w-5 h-5 inline-block bg-current shrink-0 select-none" style={{ WebkitMaskImage: 'url(./trash-barrel-icon.png?v=29)', maskImage: 'url(./trash-barrel-icon.png?v=29)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }} />
                                 Slett
                             </button>
                         </div>
@@ -8974,7 +8974,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                                         title={isTtsPlaying ? 'Pause opplesing' : isTtsCached ? 'Klar til avspilling (ferdig generert)' : 'Ikke ferdig prosessert ennå'}
                                         aria-label={isTtsPlaying ? 'Pause opplesing' : 'Les opp artikkel'}
                                     >
-                                        <ArticleActionIcon name={isTtsPlaying ? 'pause' : 'play'} className={`w-4 h-4 ${isTtsLoading ? 'animate-pulse' : ''}`} />
+                                        <ArticleActionIcon name={isTtsPlaying ? 'pause' : 'play'} className={`w-5 h-5 ${isTtsLoading ? 'animate-pulse' : ''}`} />
                                     </button>
                                 )}
 
@@ -9067,7 +9067,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                                                 title={isTtsPlaying ? 'Pause opplesing' : isTtsCached ? 'Klar til avspilling (ferdig generert)' : 'Ikke ferdig prosessert ennå'}
                                                 aria-label={isTtsPlaying ? 'Pause opplesing' : 'Les opp artikkel'}
                                             >
-                                                <ArticleActionIcon name={isTtsPlaying ? 'pause' : 'play'} className={`w-4 h-4 ${isTtsLoading ? 'animate-pulse' : ''}`} />
+                                                <ArticleActionIcon name={isTtsPlaying ? 'pause' : 'play'} className={`w-5 h-5 ${isTtsLoading ? 'animate-pulse' : ''}`} />
                                             </button>
                                         )}
 
@@ -9081,7 +9081,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                                             title={article.read ? 'Marker som ikke lest' : 'Marker som lest'}
                                             aria-label={article.read ? 'Marker som ikke lest' : 'Marker som lest'}
                                         >
-                                            <ArticleActionIcon name={article.read ? 'mail' : 'check'} className="w-4 h-4" />
+                                            <ArticleActionIcon name={article.read ? 'mail' : 'check'} className="w-5 h-5" />
                                         </button>
 
                                         <button
@@ -9094,7 +9094,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                                             title="Del"
                                             aria-label="Del"
                                         >
-                                            <ArticleActionIcon name="share-2" className="w-4 h-4" />
+                                            <ArticleActionIcon name="share-2" className="w-5 h-5" />
                                         </button>
 
                                         <button
@@ -9111,7 +9111,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                                             title={article.starred ? 'Fjern fra Les senere' : 'Les senere'}
                                             aria-label={article.starred ? 'Fjern fra Les senere' : 'Les senere'}
                                         >
-                                            <ArticleActionIcon name={article.starred ? 'bookmark-check' : 'bookmark'} className="w-4 h-4" />
+                                            <ArticleActionIcon name={article.starred ? 'bookmark-check' : 'bookmark'} className="w-5 h-5" />
                                         </button>
                                     </div>
                                 </div>
@@ -9401,7 +9401,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                             className="absolute inset-0 flex items-center justify-center gap-1.5 text-xs font-semibold text-white transition-colors duration-120"
                             style={{ backgroundColor: ACTION_RED }}
                         >
-                            <ArticleActionIcon name={article.read ? 'mail' : 'check'} className="w-5 h-5" />
+                            <ArticleActionIcon name={article.read ? 'mail' : 'check'} className="w-6 h-6" />
                             {article.read ? 'Ulest' : 'Lest'}
                         </div>
                     </div>
@@ -9444,7 +9444,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                                     style={{ backgroundColor: ACTION_RED, WebkitTapHighlightColor: 'transparent' }}
                                     aria-label="Spill av lyd"
                                 >
-                                    <ArticleActionIcon name="play" className="w-3.5 h-3.5 shrink-0" />
+                                    <ArticleActionIcon name="play" className="w-4 h-4 shrink-0" />
                                     <span className="truncate">Lyd</span>
                                 </button>
                             )}
@@ -9462,7 +9462,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                                 style={{ backgroundColor: ACTION_RED, WebkitTapHighlightColor: 'transparent' }}
                                 aria-label="Del artikkel"
                             >
-                                <ArticleActionIcon name="share-2" className="w-3.5 h-3.5 shrink-0" />
+                                <ArticleActionIcon name="share-2" className="w-4 h-4 shrink-0" />
                                 <span className="truncate">Dele</span>
                             </button>
 
@@ -9479,7 +9479,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                                 style={{ backgroundColor: ACTION_RED, WebkitTapHighlightColor: 'transparent' }}
                                 aria-label={article.starred ? 'Fjern fra Les senere' : 'Lagre i Les senere'}
                             >
-                                <ArticleActionIcon name={article.starred ? 'bookmark-check' : 'bookmark-plus'} className="w-3.5 h-3.5 shrink-0" />
+                                <ArticleActionIcon name={article.starred ? 'bookmark-check' : 'bookmark-plus'} className="w-4 h-4 shrink-0" />
                                 <span className="truncate">
                                     {article.starred ? 'Lagret' : 'Les senere'}
                                 </span>
@@ -9627,7 +9627,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                                         title={isTtsPlaying ? 'Pause opplesing' : isTtsCached ? 'Klar til avspilling (ferdig generert)' : 'Ikke ferdig prosessert ennå'}
                                         aria-label={isTtsPlaying ? 'Pause opplesing' : 'Les opp artikkel'}
                                     >
-                                        <ArticleActionIcon name={isTtsPlaying ? 'pause' : 'play'} className={`w-4 h-4 ${isTtsLoading ? 'animate-pulse' : ''}`} />
+                                        <ArticleActionIcon name={isTtsPlaying ? 'pause' : 'play'} className={`w-5 h-5 ${isTtsLoading ? 'animate-pulse' : ''}`} />
                                     </button>
                                 )}
 
@@ -9641,7 +9641,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                                     title={article.read ? 'Marker som ikke lest' : 'Marker som lest'}
                                     aria-label={article.read ? 'Marker som ikke lest' : 'Marker som lest'}
                                 >
-                                    <ArticleActionIcon name={article.read ? 'mail' : 'check'} className="w-4 h-4" />
+                                    <ArticleActionIcon name={article.read ? 'mail' : 'check'} className="w-5 h-5" />
                                 </button>
 
                                 <button
@@ -9654,7 +9654,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                                     title="Del"
                                     aria-label="Del"
                                 >
-                                    <ArticleActionIcon name="share-2" className="w-4 h-4" />
+                                    <ArticleActionIcon name="share-2" className="w-5 h-5" />
                                 </button>
 
                                 <button
@@ -9671,7 +9671,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                                     title={article.starred ? 'Fjern fra Les senere' : 'Les senere'}
                                     aria-label={article.starred ? 'Fjern fra Les senere' : 'Les senere'}
                                 >
-                                    <ArticleActionIcon name={article.starred ? 'bookmark-check' : 'bookmark'} className="w-4 h-4" />
+                                    <ArticleActionIcon name={article.starred ? 'bookmark-check' : 'bookmark'} className="w-5 h-5" />
                                 </button>
                             </div>
                         </div>
@@ -9736,7 +9736,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                                 title={isTtsPlaying ? 'Pause opplesing' : isTtsCached ? 'Klar til avspilling (ferdig generert)' : 'Ikke ferdig prosessert ennå'}
                                 aria-label={isTtsPlaying ? 'Pause opplesing' : 'Les opp artikkel'}
                             >
-                                <ArticleActionIcon name={isTtsPlaying ? 'pause' : 'play'} className={`w-4 h-4 ${isTtsLoading ? 'animate-pulse' : ''}`} />
+                                <ArticleActionIcon name={isTtsPlaying ? 'pause' : 'play'} className={`w-5 h-5 ${isTtsLoading ? 'animate-pulse' : ''}`} />
                             </button>
                         )}
 
@@ -9750,7 +9750,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                             title={article.read ? 'Marker som ikke lest' : 'Marker som lest'}
                             aria-label={article.read ? 'Marker som ikke lest' : 'Marker som lest'}
                         >
-                            <ArticleActionIcon name={article.read ? 'mail' : 'check'} className="w-4 h-4" />
+                            <ArticleActionIcon name={article.read ? 'mail' : 'check'} className="w-5 h-5" />
                         </button>
 
                         <button
@@ -9763,7 +9763,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                             title="Del"
                             aria-label="Del"
                         >
-                            <ArticleActionIcon name="share-2" className="w-4 h-4" />
+                            <ArticleActionIcon name="share-2" className="w-5 h-5" />
                         </button>
 
                         <button
@@ -9780,7 +9780,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                             title={article.starred ? 'Fjern fra Les senere' : 'Les senere'}
                             aria-label={article.starred ? 'Fjern fra Les senere' : 'Les senere'}
                         >
-                            <ArticleActionIcon name={article.starred ? 'bookmark-check' : 'bookmark'} className="w-4 h-4" />
+                            <ArticleActionIcon name={article.starred ? 'bookmark-check' : 'bookmark'} className="w-5 h-5" />
                         </button>
                     </div>
                 </article>
@@ -10787,7 +10787,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                                                 disabled={isResolvingSource}
                                                 className="shrink-0 px-3 py-2 bg-brand-600 hover:bg-brand-700 disabled:opacity-60 text-white rounded-lg text-sm font-semibold flex items-center gap-1.5"
                                             >
-                                                <span aria-hidden="true" className="w-4 h-4 inline-block bg-current shrink-0 select-none" style={{ WebkitMaskImage: 'url(./search-spyglass-icon.png?v=28)', maskImage: 'url(./search-spyglass-icon.png?v=28)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }} />
+                                                <span aria-hidden="true" className="w-5 h-5 inline-block bg-current shrink-0 select-none" style={{ WebkitMaskImage: 'url(./search-spyglass-icon.png?v=28)', maskImage: 'url(./search-spyglass-icon.png?v=28)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }} />
                                                 {isResolvingSource ? 'Søker…' : 'Søk'}
                                             </button>
                                         </div>
