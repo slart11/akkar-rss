@@ -9121,8 +9121,8 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
             const ACTION_RED = '#A82151';
             const ACTION_YELLOW = '#A9843C';
             const READ_TRIGGER = 56;
-            const GEAR_ENGAGE_X = -52;
-            const GEAR_SHIFT_Y = 26;
+            const GEAR_ENGAGE_X = -86;
+            const GEAR_SHIFT_Y = 22;
 
             useEffect(() => {
                 return () => {
@@ -9195,7 +9195,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                     const trackPull = isGearEngaged
                         ? 1
                         : Math.min(1, Math.abs(Math.min(0, clamped)) / Math.abs(GEAR_ENGAGE_X));
-                    const ballX = Math.round((1 - trackPull) * 96);
+                    const ballX = Math.round((1 - trackPull) * 112);
                     const trackHeight = gearBallRef.current.parentElement?.clientHeight || 120;
                     const snapOffset = Math.max(24, Math.round(trackHeight * 0.28));
                     let ballY = 0;
@@ -9213,7 +9213,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
             };
 
             const applySwipePosition = (x, animate = false) => {
-                const clamped = Math.max(-144, Math.min(110, x));
+                const clamped = Math.max(-164, Math.min(110, x));
                 swipeXRef.current = clamped;
                 pendingSwipeXRef.current = clamped;
 
@@ -9383,28 +9383,28 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
 
                     <div
                         ref={swipeRightActionRef}
-                        className="absolute inset-y-0 right-0 w-36 flex items-stretch overflow-hidden"
+                        className="absolute inset-y-0 right-0 w-40 flex items-center overflow-hidden"
                         style={{ opacity: swipeX < 0 ? 1 : 0, backgroundColor: '#5f0928' }}
                     >
                         {/* Tegnet girspor: vannrett spor fra høyre inn til loddrett stoppspor med 3 punkter + kule */}
-                        <div className="relative w-12 shrink-0 flex items-center justify-center pointer-events-none">
+                        <div className="relative w-12 h-[96px] shrink-0 flex items-center justify-center pointer-events-none">
                             {/* Vannrett spor fra midtpunktet til høyre */}
-                            <div className="absolute left-6 right-0 top-1/2 -translate-y-1/2 h-[3px] rounded-full bg-white/30"></div>
+                            <div className="absolute left-6 right-0 top-1/2 -translate-y-1/2 h-[2.5px] rounded-full bg-white/30"></div>
                             {/* Loddrett spor mellom topp- og bunnpunkt */}
-                            <div className="absolute left-6 -translate-x-1/2 top-[22%] bottom-[22%] w-[3px] rounded-full bg-white/30"></div>
+                            <div className="absolute left-6 -translate-x-1/2 top-[22%] bottom-[22%] w-[2.5px] rounded-full bg-white/30"></div>
                             {/* 3 faste stoppunkter langs sporet */}
-                            <span className="absolute left-6 -translate-x-1/2 -translate-y-1/2 top-[22%] w-2.5 h-2.5 rounded-full bg-white/45"></span>
-                            <span className="absolute left-6 -translate-x-1/2 -translate-y-1/2 top-1/2 w-3 h-3 rounded-full bg-white/60"></span>
-                            <span className="absolute left-6 -translate-x-1/2 -translate-y-1/2 top-[78%] w-2.5 h-2.5 rounded-full bg-white/45"></span>
+                            <span className="absolute left-6 -translate-x-1/2 -translate-y-1/2 top-[22%] w-2 h-2 rounded-full bg-white/45"></span>
+                            <span className="absolute left-6 -translate-x-1/2 -translate-y-1/2 top-1/2 w-2.5 h-2.5 rounded-full bg-white/60"></span>
+                            <span className="absolute left-6 -translate-x-1/2 -translate-y-1/2 top-[78%] w-2 h-2 rounded-full bg-white/45"></span>
                             {/* Synlig kule som følger fingeren langs sporet */}
                             <div
                                 ref={gearBallRef}
-                                className="relative z-10 w-5 h-5 rounded-full bg-[#f0cf74] border-2 border-white shadow-[0_0_12px_rgba(240,207,116,0.9)]"
-                                style={{ transform: 'translate3d(96px, 0, 0)' }}
+                                className="relative z-10 w-3.5 h-3.5 rounded-full bg-[#f0cf74] border-[1.5px] border-white shadow-[0_0_10px_rgba(240,207,116,0.9)]"
+                                style={{ transform: 'translate3d(112px, 0, 0)' }}
                             ></div>
                         </div>
 
-                        <div className="flex-1 flex flex-col items-stretch divide-y divide-white/15">
+                        <div className="flex-1 h-[96px] flex flex-col items-stretch divide-y divide-white/15 rounded-l-lg overflow-hidden">
                             <button
                                 ref={shareActionButtonRef}
                                 type="button"
@@ -9456,7 +9456,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                             >
                                 <ArticleActionIcon name={article.starred ? 'bookmark-check' : 'bookmark-plus'} className="w-4 h-4 shrink-0" />
                                 <span className="truncate">
-                                    {article.starred ? 'Lagret' : 'Les senere'}
+                                    {article.starred ? 'Lagret' : 'Lagre'}
                                 </span>
                             </button>
                         </div>
