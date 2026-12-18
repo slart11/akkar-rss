@@ -9403,8 +9403,8 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                                 className="relative z-10 w-5 h-5 bg-[#f0cf74] drop-shadow-[0_0_8px_rgba(240,207,116,0.9)] select-none"
                                 style={{
                                     transform: 'translate3d(112px, 0, 0)',
-                                    WebkitMaskImage: 'url(./sea-urchin-icon.png?v=44)',
-                                    maskImage: 'url(./sea-urchin-icon.png?v=44)',
+                                    WebkitMaskImage: 'url(./sea-urchin-icon.png?v=45)',
+                                    maskImage: 'url(./sea-urchin-icon.png?v=45)',
                                     WebkitMaskSize: 'contain',
                                     maskSize: 'contain',
                                     WebkitMaskRepeat: 'no-repeat',
