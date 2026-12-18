@@ -6854,7 +6854,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                         title="Marker alle artikler i denne strømmen som lest og gå videre"
                         aria-label="Marker alle artikler i denne strømmen som lest og gå videre"
                     >
-                        <NauticalIcon name="anchor" className="w-7 h-7" />
+                        <NauticalIcon name="anchor" className="w-11 h-11" />
                     </button>
 
                     {undoReadSnapshot && (
