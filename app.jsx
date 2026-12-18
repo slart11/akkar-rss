@@ -9137,7 +9137,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                 activeSwipeActionRef.current = action;
 
                 if (action && navigator.vibrate) {
-                    try { navigator.vibrate(8); } catch {}
+                    try { navigator.vibrate(16); } catch {}
                 }
 
                 const applyActionState = (element, active) => {
@@ -9172,34 +9172,43 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                     swipeRightActionRef.current.style.opacity = clamped < 0 ? '1' : '0';
                 }
 
-                if (gearBallRef.current) {
-                    // Kulen glir vannrett langs midtsporet fra høyre kant (0) inn til
-                    // stoppunktet (-86px) på det loddrette giret, og følger deretter opp/ned.
-                    const trackPull = Math.min(1, Math.abs(Math.min(0, clamped)) / 84);
-                    const ballX = Math.round((1 - trackPull) * 96);
-                    const maxBallY = 34;
-                    const ballY = clamped <= GEAR_ENGAGE_X
-                        ? Math.max(-maxBallY, Math.min(maxBallY, Math.round(gearVerticalRef.current * 0.85)))
-                        : 0;
-                    gearBallRef.current.style.transition = animate
-                        ? 'transform 145ms cubic-bezier(0.22, 1, 0.36, 1)'
-                        : 'none';
-                    gearBallRef.current.style.transform = `translate3d(${ballX}px, ${ballY}px, 0)`;
-                }
-
+                let nextAction = null;
                 if (clamped >= READ_TRIGGER) {
-                    setSwipeActionActive('read');
+                    nextAction = 'read';
                 } else if (clamped <= GEAR_ENGAGE_X) {
                     const dyGear = gearVerticalRef.current;
                     if (dyGear <= -GEAR_SHIFT_Y) {
-                        setSwipeActionActive('share');
+                        nextAction = 'share';
                     } else if (dyGear >= GEAR_SHIFT_Y) {
-                        setSwipeActionActive('save');
+                        nextAction = 'save';
                     } else {
-                        setSwipeActionActive(onSpeak ? 'speak' : 'share');
+                        nextAction = onSpeak ? 'speak' : 'share';
                     }
-                } else {
-                    setSwipeActionActive(null);
+                }
+
+                setSwipeActionActive(nextAction);
+
+                if (gearBallRef.current) {
+                    // Kulen glir vannrett mot sporet og snapper fast med fjærende effekt
+                    // på det aktive punktet (øverst = Dele, midt = Lyd, nederst = Les senere).
+                    const isGearEngaged = clamped <= GEAR_ENGAGE_X;
+                    const trackPull = isGearEngaged
+                        ? 1
+                        : Math.min(1, Math.abs(Math.min(0, clamped)) / Math.abs(GEAR_ENGAGE_X));
+                    const ballX = Math.round((1 - trackPull) * 96);
+                    const trackHeight = gearBallRef.current.parentElement?.clientHeight || 120;
+                    const snapOffset = Math.max(24, Math.round(trackHeight * 0.28));
+                    let ballY = 0;
+                    if (isGearEngaged) {
+                        if (nextAction === 'share') ballY = -snapOffset;
+                        else if (nextAction === 'save') ballY = snapOffset;
+                        else ballY = 0;
+                    }
+                    const ballScale = isGearEngaged ? 1.18 : 1;
+                    gearBallRef.current.style.transition = (animate || isGearEngaged)
+                        ? 'transform 140ms cubic-bezier(0.34, 1.56, 0.64, 1)'
+                        : 'none';
+                    gearBallRef.current.style.transform = `translate3d(${ballX}px, ${ballY}px, 0) scale(${ballScale})`;
                 }
             };
 
