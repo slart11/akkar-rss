@@ -6270,7 +6270,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                                             <span
                                                 aria-hidden="true"
                                                 className={`w-6 h-6 inline-block bg-current transition-transform duration-300 ${savedTopIconFlash ? 'scale-125' : ''}`}
-                                                style={{ WebkitMaskImage: 'url(./treasure-chest-open-icon.png?v=39)', maskImage: 'url(./treasure-chest-open-icon.png?v=39)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }}
+                                                style={{ WebkitMaskImage: 'url(./treasure-chest-open-icon.png?v=40)', maskImage: 'url(./treasure-chest-open-icon.png?v=40)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }}
                                             />
                                         </span>
                                     </button>
@@ -8754,13 +8754,13 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
 
             if (name === 'bookmark-plus') {
                 return (
-                    <span aria-hidden="true" className={`${className} inline-block bg-current opacity-65 hover:opacity-100 transition-opacity`} style={{ WebkitMaskImage: 'url(./treasure-chest-open-icon.png?v=39)', maskImage: 'url(./treasure-chest-open-icon.png?v=39)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }} />
+                    <span aria-hidden="true" className={`${className} inline-block bg-current opacity-65 hover:opacity-100 transition-opacity`} style={{ WebkitMaskImage: 'url(./treasure-chest-open-icon.png?v=40)', maskImage: 'url(./treasure-chest-open-icon.png?v=40)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }} />
                 );
             }
 
             if (name === 'bookmark-check') {
                 return (
-                    <span aria-hidden="true" className={`${className} inline-block bg-current`} style={{ WebkitMaskImage: 'url(./treasure-chest-open-icon.png?v=39)', maskImage: 'url(./treasure-chest-open-icon.png?v=39)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }} />
+                    <span aria-hidden="true" className={`${className} inline-block bg-current`} style={{ WebkitMaskImage: 'url(./treasure-chest-open-icon.png?v=40)', maskImage: 'url(./treasure-chest-open-icon.png?v=40)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }} />
                 );
             }
 
@@ -8780,7 +8780,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
             }
 
             return (
-                <span aria-hidden="true" className={`${className} inline-block bg-current opacity-65 hover:opacity-100 transition-opacity`} style={{ WebkitMaskImage: 'url(./treasure-chest-open-icon.png?v=39)', maskImage: 'url(./treasure-chest-open-icon.png?v=39)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }} />
+                <span aria-hidden="true" className={`${className} inline-block bg-current opacity-65 hover:opacity-100 transition-opacity`} style={{ WebkitMaskImage: 'url(./treasure-chest-open-icon.png?v=40)', maskImage: 'url(./treasure-chest-open-icon.png?v=40)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' }} />
             );
         }
 
