@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="nb">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oppdater Akkar</title>
+<style>body{background:#060d20;color:white;font:1rem/1.6 system-ui;max-width:32rem;margin:15vh auto;padding:1rem}a{color:#ffcf62}</style>
+<h1>Akkar</h1>
+<p id="status" role="status">Henter siste versjon …</p>
+<a href="./oppdater.html" hidden>Prøv igjen</a>
+<script>
+(async()=>{
+  if(!('serviceWorker' in navigator)){location.replace('./');return;}
+  const sw = new URL('./sw.js?v=47.1',location.href).href;
+  const reg=await navigator.serviceWorker.register(sw,{updateViaCache:'none'});
+  await reg.update();
+  for(let i=0;i<150;i++){
+    if(reg.active?.scriptURL===sw && reg.active.state==='activated' && navigator.serviceWorker.controller?.scriptURL===sw){
+      location.replace('./');return;
+    }
+    await new Promise(done=>setTimeout(done,200));
+  }
+  throw Error('timeout');
+})().catch(()=>{
+  document.querySelector('#status').textContent='Oppdateringen ble ikke fullført. Kontroller nettforbindelsen og prøv igjen.';
+  document.querySelector('a').hidden=false;
+});
+</script>
+</html>

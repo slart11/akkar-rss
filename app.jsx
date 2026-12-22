@@ -11064,6 +11064,6 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
 
         if ('serviceWorker' in navigator && window.isSecureContext) {
             window.addEventListener('load', () => {
-                navigator.serviceWorker.register('./sw.js').catch(() => {});
+                navigator.serviceWorker.register('./sw.js?v=47.1', {updateViaCache:'none'}).catch(() => {});
             });
         }
