@@ -6,12 +6,8 @@ const { useState, useEffect, useMemo, useRef } = React;
         const getFaviconUrl = (url) => {
             try {
                 const parsed = new URL((url || '').trim());
-                const sourceUrl = `${parsed.protocol}//${parsed.hostname}`;
+                return parsed.origin + "/favicon.ico";
 
-                // Hent favicon for selve kilden. Google sin favicon-tjeneste brukes
-                // som en robust mellomtjener, slik at vi ikke er avhengige av at
-                // nettstedet faktisk har /favicon.ico på standardplasseringen.
-                return `https://www.google.com/s2/favicons?domain_url=${encodeURIComponent(sourceUrl)}&sz=64`;
             } catch {
                 return '';
             }
@@ -127,35 +123,39 @@ const { useState, useEffect, useMemo, useRef } = React;
             return /youtube\.com|youtu\.be|^UC[A-Za-z0-9_-]{20,}$/i.test(raw);
         };
 
+        const approvedServer = cfg => {
+            try {
+                if (!cfg?.serverUrl || cfg.serverUrl !== cfg.approvedServer) return '';
+                const url = new URL(cfg.serverUrl);
+                if (url.username || url.password || url.search || url.hash) return '';
+                if (url.protocol !== 'https:' && !(url.protocol === 'http:' && location.protocol === 'http:' &&
+                    ['localhost','127.0.0.1','192.168.10.199'].includes(url.hostname))) return '';
+                return url.href.replace(/\/+$/, '');
+            } catch { return ''; }
+        };
+
+        // Only the explicitly selected server may receive a feed URL on failure.
+        const readFromServer = async (url) => {
+            try {
+                const cfg = JSON.parse(localStorage.getItem('akkar_tts_settings') || '{}');
+                const base = approvedServer(cfg);
+                if (!base) return '';
+                const headers = {Accept:'application/rss+xml, application/atom+xml, application/xml, text/xml, */*'};
+                if (cfg.username && cfg.password)
+                    headers.Authorization = 'Basic ' + btoa(unescape(encodeURIComponent(cfg.username+':'+cfg.password)));
+                const res = await fetch(base+'/api/rss?url='+encodeURIComponent(url), {
+                    headers, cache:'no-store', redirect:'error', referrerPolicy:'no-referrer', signal:AbortSignal.timeout(8000)
+                });
+                return res.ok ? await res.text() : '';
+            } catch { return ''; }
+        };
+
         const fetchPageText = async (url) => {
-            const targets = [
-                url,
-                `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`,
-                `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(url)}`,
-                `https://corsproxy.io/?${encodeURIComponent(url)}`
-            ];
-
-            for (const target of targets) {
-                const controller = new AbortController();
-                const timeoutId = setTimeout(() => controller.abort(), 10000);
-
-                try {
-                    const res = await fetch(target, {
-                        signal: controller.signal,
-                        cache: 'no-store'
-                    });
-                    if (!res.ok) continue;
-
-                    const text = await res.text();
-                    if (text && text.length > 100) return text;
-                } catch {
-                    // prøv neste metode
-                } finally {
-                    clearTimeout(timeoutId);
-                }
-            }
-
-            return '';
+            try {
+                const response = await fetch(url, {cache:'no-store', referrerPolicy:'no-referrer', signal:AbortSignal.timeout(4500)});
+                if (response.ok) return await response.text();
+            } catch {}
+            return readFromServer(url);
         };
 
         const normalizeWebsiteUrl = (value) => {
@@ -770,56 +770,6 @@ const { useState, useEffect, useMemo, useRef } = React;
             }
         };
 
-        const parseRss2Json = (payload, feedId, feedTitle) => {
-            if (!payload || !Array.isArray(payload.items)) return [];
-
-            return payload.items.map((item, idx) => {
-                const itemUrl = item.link || item.guid || '';
-                if (!/^https?:\/\//i.test(itemUrl)) return null;
-
-                const rawDesc = item.content || item.description || '';
-                const cleanSummary = cleanRssSummary(rawDesc);
-
-                let imageUrl =
-                    item.thumbnail ||
-                    item.enclosure?.link ||
-                    item.enclosure?.url ||
-                    item.media?.thumbnail ||
-                    item.media?.content ||
-                    '';
-
-                if (!imageUrl) {
-                    const imgMatch = rawDesc.match(/<img[^>]+(?:src|data-src|data-original)=["']([^"']+)["']/i);
-                    if (imgMatch) imageUrl = imgMatch[1];
-                }
-
-                if (!imageUrl) {
-                    const srcsetMatch = rawDesc.match(/<img[^>]+srcset=["']([^"']+)["']/i);
-                    if (srcsetMatch) {
-                        imageUrl = srcsetMatch[1]
-                            .split(',')
-                            .map(part => part.trim().split(/\s+/)[0])
-                            .find(Boolean) || '';
-                    }
-                }
-
-                return {
-                    id: stableArticleId(feedId, itemUrl),
-                    feedId,
-                    feedTitle,
-                    title: item.title || 'Uten tittel',
-                    summary: (cleanSummary || item.title || '').slice(0, 250),
-                    content: rawDesc || cleanSummary || item.title || '',
-                    url: itemUrl,
-                    author: item.author || feedTitle,
-                    pubDate: item.pubDate || new Date().toISOString(),
-                    imageUrl: imageUrl || APP_LOGO,
-                    read: false,
-                    starred: false
-                };
-            }).filter(Boolean);
-        };
-
         const getBlueskyActor = (feed) => {
             const candidates = [
                 feed?.sourceUrl,
@@ -970,17 +920,13 @@ const { useState, useEffect, useMemo, useRef } = React;
                 }
             }
 
-            const cacheBust = `_akkar=${Date.now()}`;
-            const freshFeedUrl =
-                feedUrl + (feedUrl.includes('?') ? '&' : '?') + cacheBust;
-
             const fetchXml = async (url, timeout = 3500) => {
                 const controller = new AbortController();
                 const timeoutId = setTimeout(() => controller.abort(), timeout);
 
                 try {
                     const res = await fetch(url, {
-                        signal: controller.signal,
+                        signal: controller.signal, referrerPolicy:'no-referrer',
                         cache: 'no-store',
                         headers: {
                             'Accept': 'application/rss+xml, application/atom+xml, application/xml, text/xml, */*'
@@ -1001,149 +947,27 @@ const { useState, useEffect, useMemo, useRef } = React;
                 }
             };
 
-            // Rask direkte prøve først. CORS-feil kommer vanligvis umiddelbart,
-            // mens en treg server får maksimalt 1,5 sekunder til å svare.
-            const directArticles = await fetchXml(freshFeedUrl, 1500);
+            const directArticles = await fetchXml(feedUrl, 8000);
+
+
             if (directArticles.length > 0) {
                 onStatus?.({ ok: true, feedId });
                 return sortArticles(directArticles);
             }
 
-            // Prøv egen RSS-proxy på Mac Mini først (unngår CORS-blokkering og 429/403 fra offentlige proxyer).
-            try {
-                const savedTts = JSON.parse(localStorage.getItem('akkar_tts_settings') || '{}');
-                const isLocal = typeof window !== 'undefined' && (
-                    window.location.hostname === 'localhost' ||
-                    window.location.hostname === '127.0.0.1' ||
-                    window.location.hostname.startsWith('192.168.')
-                );
-                const proxyBase = String(
-                    savedTts.serverUrl || (isLocal ? 'http://192.168.10.199:7860' : 'https://tts.autobot.no')
-                ).replace(/\/+$/, '');
-                if (proxyBase) {
-                    const headers = { 'Accept': 'application/rss+xml, application/atom+xml, application/xml, text/xml, */*' };
-                    if (savedTts.password) {
-                        const tok = btoa(unescape(encodeURIComponent(`${savedTts.username || 'peter'}:${savedTts.password}`)));
-                        headers['Authorization'] = `Basic ${tok}`;
-                    }
-                    const ctrl = new AbortController();
-                    const tId = setTimeout(() => ctrl.abort(), 5000);
-                    try {
-                        const res = await fetch(`${proxyBase}/api/rss?url=${encodeURIComponent(freshFeedUrl)}`, {
-                            signal: ctrl.signal,
-                            cache: 'no-store',
-                            headers,
-                        });
-                        if (res.ok) {
-                            const text = await res.text();
-                            const parsed = text && text.trim().length >= 50 ? parseRssXml(text, feedId, feedTitle) : [];
-                            if (Array.isArray(parsed) && parsed.length > 0) {
-                                onStatus?.({ ok: true, feedId });
-                                return sortArticles(parsed);
-                            }
-                        }
-                    } finally {
-                        clearTimeout(tId);
-                    }
-                }
-            } catch {}
-
-            // Hvis direkte henting ikke virker, prøves reservekildene samtidig.
-            // Første gyldige svar vinner. Resten trenger ikke forsinke oppdateringen.
-            const controllers = [];
-            const makeController = (timeout = 3500) => {
-                const controller = new AbortController();
-                const timeoutId = setTimeout(() => controller.abort(), timeout);
-                controllers.push({ controller, timeoutId });
-                return controller;
-            };
-
-            const textFallbacks = [
-                `https://api.allorigins.win/raw?url=${encodeURIComponent(freshFeedUrl)}`,
-                `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(freshFeedUrl)}`,
-                `https://corsproxy.io/?${encodeURIComponent(freshFeedUrl)}`
-            ];
-
-            const fallbackPromises = textFallbacks.map(url => (async () => {
-                const controller = makeController();
-
+            const text = await readFromServer(feedUrl);
+            if (text) {
                 try {
-                    const res = await fetch(url, {
-                        signal: controller.signal,
-                        cache: 'no-store',
-                        headers: {
-                            'Accept': 'application/rss+xml, application/atom+xml, application/xml, text/xml, */*'
-                        }
-                    });
-
-                    if (!res.ok) throw new Error('HTTP-feil');
-
-                    const text = await res.text();
-                    if (!text || text.trim().length < 50) {
-                        throw new Error('Tom RSS');
-                    }
-
                     const parsed = parseRssXml(text, feedId, feedTitle);
-                    if (!Array.isArray(parsed) || parsed.length === 0) {
-                        throw new Error('Ingen artikler');
+                    if (parsed?.length) {
+                        onStatus?.({ok:true, feedId});
+                        return sortArticles(parsed);
                     }
-
-                    return parsed;
-                } catch (error) {
-                    throw error;
-                }
-            })());
-
-            fallbackPromises.push((async () => {
-                const controller = makeController();
-
-                try {
-                    const url =
-                        `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feedUrl)}`;
-
-                    const res = await fetch(url, {
-                        signal: controller.signal,
-                        cache: 'no-store'
-                    });
-
-                    if (!res.ok) throw new Error('HTTP-feil');
-
-                    const json = await res.json();
-                    if (json.status && json.status !== 'ok') {
-                        throw new Error('RSS2JSON-feil');
-                    }
-
-                    const parsed = parseRss2Json(json, feedId, feedTitle);
-                    if (!Array.isArray(parsed) || parsed.length === 0) {
-                        throw new Error('Ingen artikler');
-                    }
-
-                    return parsed;
-                } catch (error) {
-                    throw error;
-                }
-            })());
-
-            try {
-                const firstValid = await Promise.any(fallbackPromises);
-
-                // Avbryt reservekallene som fortsatt pågår når én kilde har svart.
-                controllers.forEach(({ controller, timeoutId }) => {
-                    clearTimeout(timeoutId);
-                    if (!controller.signal.aborted) controller.abort();
-                });
-
-                onStatus?.({ ok: true, feedId });
-                return sortArticles(firstValid);
-            } catch {
-                controllers.forEach(({ controller, timeoutId }) => {
-                    clearTimeout(timeoutId);
-                    if (!controller.signal.aborted) controller.abort();
-                });
-
-                onStatus?.({ ok: false, feedId });
-                return [];
+                } catch {}
             }
+            onStatus?.({ok:false, feedId});
+            return [];
+
         };
 
 
@@ -2852,6 +2676,7 @@ const [focusedArticleIndex, setFocusedArticleIndex] = useState(-1);
                         const tId = setTimeout(() => ctrl.abort(), forceRefresh ? 15000 : 4000);
                         try {
                             const res = await fetch(`${base}/api/rss/bundle`, {
+                            redirect:'error', referrerPolicy:'no-referrer',
                                 method: 'POST',
                                 headers: {
                                     'Content-Type': 'application/json',
@@ -4518,8 +4343,24 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
             const ttsAbortRef = useRef(null);
             const ttsPrefetchRef = useRef(new Map());
             const ttsActiveJobRef = useRef(null);
-            const ttsSettingsRef = useRef(ttsSettings);
-            ttsSettingsRef.current = ttsSettings;
+            const refreshOnApproval = useRef(false);
+            useEffect(() => {
+                if (!refreshOnApproval.current || !approvedServer(ttsSettings)) return;
+                const retry = () => {
+                    if (refreshInFlight.current) return;
+                    clearInterval(timer);
+                    refreshOnApproval.current = false;
+                    refreshAllFeeds(true, true);
+                };
+                const timer = setInterval(retry,500);
+                retry();
+                return () => clearInterval(timer);
+            }, [ttsSettings.approvedServer]);
+            const ttsSettingsRef = useRef({});
+            ttsSettingsRef.current = approvedServer(ttsSettings)
+                ? {...ttsSettings, serverUrl:approvedServer(ttsSettings)}
+                : {...ttsSettings, serverUrl:'', password:''};
+
 
             const refreshTtsCachedStatus = async (arts) => {
                 const cfg = ttsSettingsRef.current;
@@ -4531,6 +4372,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                     const urls = allUrls.slice(i, i + 500);
                     try {
                         const res = await fetch(`${base}/api/tts/status`, {
+                            redirect:'error', referrerPolicy:'no-referrer',
                             method: 'POST',
                             headers: {
                                 'Content-Type': 'application/json',
@@ -4561,7 +4403,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                     clearTimeout(timer);
                     clearInterval(interval);
                 };
-            }, [displayedArticles, ttsSettings.serverUrl, ttsSettings.password]);
+            }, [displayedArticles, ttsSettings.serverUrl, ttsSettings.approvedServer, ttsSettings.password]);
 
             const formatAudioTime = (sec) => {
                 if (!Number.isFinite(sec) || sec < 0) return '0:00';
@@ -4580,6 +4422,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                 setTtsFeedsStatus('');
                 try {
                     const res = await fetch(`${base}/api/tts/feeds`, {
+                            redirect:'error', referrerPolicy:'no-referrer',
                         headers: getTtsHeaders(cfg),
                     });
                     if (res.status === 401) {
@@ -4616,6 +4459,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                 setTtsFeedsStatus('Lagrer til Mac...');
                 try {
                     const res = await fetch(`${base}/api/tts/feeds`, {
+                            redirect:'error', referrerPolicy:'no-referrer',
                         method: 'POST',
                         headers: {
                             'Content-Type': 'application/json',
@@ -4646,7 +4490,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
 
             useEffect(() => {
                 loadTtsFeedsFromMac();
-            }, [ttsSettings.serverUrl, ttsSettings.password]);
+            }, [ttsSettings.serverUrl, ttsSettings.approvedServer, ttsSettings.password]);
 
             useEffect(() => {
                 if (ttsSettingsOpen) {
@@ -4672,6 +4516,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                 setTtsAutoFeeds(nextFeeds);
                 try {
                     const res = await fetch(`${base}/api/tts/feeds`, {
+                            redirect:'error', referrerPolicy:'no-referrer',
                         method: 'POST',
                         headers: {
                             'Content-Type': 'application/json',
@@ -4895,6 +4740,10 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
             const updateTtsSettings = (patch) => {
                 setTtsSettings(prev => {
                     const next = { ...prev, ...patch };
+                    if (next.serverUrl !== prev.serverUrl) {
+                        next.approvedServer = '';
+                        next.password = '';
+                    }
                     try {
                         localStorage.setItem('akkar_tts_settings', JSON.stringify(next));
                     } catch {}
@@ -5054,6 +4903,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                 if (!base) return;
                 try {
                     const res = await fetch(`${base}/api/akkar/state`, {
+                            redirect:'error', referrerPolicy:'no-referrer',
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json', ...getTtsHeaders(cfg) },
                         body: JSON.stringify(buildCloudSyncPayload()),
@@ -5091,6 +4941,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                     }
                     try {
                         const res = await fetch(`${base}/api/akkar/state`, {
+                            redirect:'error', referrerPolicy:'no-referrer',
                             headers: getTtsHeaders(cfg),
                             cache: 'no-store',
                         });
@@ -5131,7 +4982,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                     window.removeEventListener('pagehide', flushCloud);
                     window.removeEventListener('online',syncOnStart);
                 };
-            }, [isStorageHydrated]);
+            }, [isStorageHydrated,ttsSettings.approvedServer]);
 
             const clearTtsPrefetch = () => {
                 for (const entry of ttsPrefetchRef.current.values()) {
@@ -5162,6 +5013,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                     const base = (cfg.serverUrl || '').replace(/\/+$/, '');
                     if (base) {
                         fetch(`${base}/api/tts/stop/${prevJobId}`, {
+                            redirect:'error', referrerPolicy:'no-referrer',
                             method: 'POST',
                             headers: getTtsHeaders(cfg),
                         }).catch(() => {});
@@ -5194,6 +5046,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                 const cfg = ttsSettingsRef.current;
                 const base = (cfg.serverUrl || '').replace(/\/+$/, '');
                 const res = await fetch(`${base}/api/tts/job/${jobId}/status`, {
+                            redirect:'error', referrerPolicy:'no-referrer',
                     headers: getTtsHeaders(cfg),
                     signal,
                 });
@@ -5241,6 +5094,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                     }
 
                     const res = await fetch(`${base}/api/tts/chunk/${jobId}/${idx}`, {
+                            redirect:'error', referrerPolicy:'no-referrer',
                         headers: getTtsHeaders(cfg),
                         signal,
                     });
@@ -5263,6 +5117,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                 ttsActiveJobRef.current = cacheJobId;
 
                 const mp3Res = await fetch(`${base}/api/tts/cached/${cacheKey}.mp3`, {
+                            redirect:'error', referrerPolicy:'no-referrer',
                     headers: getTtsHeaders(cfg),
                     signal,
                 });
@@ -5526,6 +5381,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                 try {
                     const summaryText = cleanRssSummary(art.summary || art.content || '');
                     const res = await fetch(`${base}/api/tts/start`, {
+                            redirect:'error', referrerPolicy:'no-referrer',
                         method: 'POST',
                         headers: {
                             'Content-Type': 'application/json',
@@ -7182,6 +7038,19 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                                                 </button>
                                             ))}
                                         </div>
+                                        <label className="flex items-start gap-2 mt-2">
+                                            <input type="checkbox" checked={!!approvedServer(ttsSettings)}
+                                                onChange={e=>{
+                                                    const serverUrl=ttsSettings.serverUrl;
+                                                    if (e.target.checked && !approvedServer({serverUrl,approvedServer:serverUrl})) {
+                                                        showToast('Bruk en gyldig HTTPS-adresse uten brukernavn eller spørring.');
+                                                        return;
+                                                    }
+                                                    refreshOnApproval.current = e.target.checked;
+                                                    updateTtsSettings({approvedServer:e.target.checked?serverUrl:''});
+                                                }}/>
+                                            <span><strong>Tillat servertilgang</strong><br/>Abonnementer, hele feedadresser, lesestatus og artikler kan sendes til serveren over for henting, synkronisering og opplesing. Bruk bare en server du stoler på.</span>
+                                        </label>
                                     </div>
 
                                     <div className="grid grid-cols-2 gap-2">
@@ -7398,6 +7267,11 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                                             className="mt-0.5 h-4 w-4 accent-brand-600 rounded shrink-0 cursor-pointer"
                                         />
                                     </label>
+                                    <div className="p-3 rounded-xl border dark:border-darkborder space-y-2">
+                                        <h4 className="font-semibold text-sm">Personvern og server</h4>
+                                        <p>{approvedServer(ttsSettings) ? 'Server aktivert: '+approvedServer(ttsSettings) : 'Kun direkte henting. Noen kilder krever en egen server for å kunne leses i nettleseren.'}</p>
+                                        <button className="underline" onClick={()=>{setIsAppSettingsOpen(false);setTtsSettingsOpen(true);}}>Administrer servertilgang</button>
+                                    </div>
                                     {backups}
                                 </div>
 
@@ -9813,74 +9687,6 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                 ];
             };
 
-            const searchFeedsearchDev = async (value) => {
-                const normalized = normalizeWebsiteUrl(value);
-                if (!normalized) return [];
-
-                let domainOrUrl = normalized;
-                try {
-                    const parsed = new URL(normalized);
-                    // For et vanlig domene gir Feedsearch alle tidligere funne feeds
-                    // knyttet til domenet, som er raskere enn å crawle én bestemt side.
-                    domainOrUrl = parsed.pathname === '/' && !parsed.search && !parsed.hash
-                        ? parsed.hostname
-                        : normalized;
-                } catch {}
-
-                const apiUrl =
-                    `https://feedsearch.dev/api/v1/search?url=${encodeURIComponent(domainOrUrl)}` +
-                    `&info=true&favicon=false&opml=false&skip_crawl=false`;
-
-                try {
-                    const response = await fetch(apiUrl, {
-                        cache: 'no-store',
-                        headers: { 'Accept': 'application/json' }
-                    });
-
-                    if (!response.ok) return [];
-
-                    const data = await response.json();
-                    if (!Array.isArray(data)) return [];
-
-                    const seen = new Set();
-
-                    return data
-                        .filter(item => item && item.url && !item.bozo)
-                        .map(item => {
-                            const feedUrl = item.url;
-                            const key = feedUrl.toLowerCase();
-                            if (seen.has(key)) return null;
-                            seen.add(key);
-
-                            const version = (item.version || '').toLowerCase();
-                            const contentType = (item.content_type || '').toLowerCase();
-
-                            let type = 'application/rss+xml';
-                            if (version.includes('atom') || contentType.includes('atom')) {
-                                type = 'application/atom+xml';
-                            } else if (version.includes('json') || contentType.includes('json')) {
-                                type = 'application/feed+json';
-                            }
-
-                            return {
-                                feedUrl,
-                                title: item.title || item.site_name || '',
-                                type,
-                                discoveredFrom: item.site_url || normalized,
-                                favicon: item.favicon || '',
-                                description: item.description || '',
-                                itemCount: item.item_count ?? null,
-                                lastUpdated: item.last_updated || '',
-                                provider: 'feedsearch'
-                            };
-                        })
-                        .filter(Boolean);
-                } catch (error) {
-                    console.warn('Feedsearch.dev feilet:', error);
-                    return [];
-                }
-            };
-
             const checkDirectFeedUrl = async (candidateUrl) => {
                 try {
                     const text = await fetchPageText(candidateUrl);
@@ -9919,7 +9725,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                     const url = (item.feedUrl || '').toLowerCase();
                     const title = (item.title || '').toLowerCase();
 
-                    if (item.provider === 'feedsearch') score += 20;
+
                     if (item.itemCount > 0) score += Math.min(15, Math.log10(item.itemCount + 1) * 5);
 
                     // Hovedfeeder får høy prioritet.
@@ -9980,20 +9786,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                         const domainCandidates = candidates.slice(0, 2);
                         const directFeedCandidates = candidates.slice(2);
 
-                        const [feedsearchGroups, directFeedChecks] = await Promise.all([
-                            Promise.all(
-                                domainCandidates.map(candidate =>
-                                    searchFeedsearchDev(candidate)
-                                )
-                            ),
-                            Promise.all(
-                                directFeedCandidates.map(candidate =>
-                                    checkDirectFeedUrl(candidate)
-                                )
-                            )
-                        ]);
-
-                        results.push(...feedsearchGroups.flat());
+                        const directFeedChecks = await Promise.all(directFeedCandidates.map(checkDirectFeedUrl));
                         results.push(...directFeedChecks.filter(Boolean));
 
                         // Hvis ingen av de raske metodene fant noe,
@@ -10014,13 +9807,8 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                             return;
                         }
 
-                        // URL/domene: Feedsearch først.
-                        results = await searchFeedsearchDev(normalized);
+                        results = await discoverFeedsFromWebsite(normalized);
 
-                        // Lokal discovery som fallback.
-                        if (results.length === 0) {
-                            results = await discoverFeedsFromWebsite(normalized);
-                        }
                     }
 
                     // Fjern dubletter.
@@ -10764,14 +10552,6 @@ h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}
                                         <p className="mt-1 text-[10px] text-brand-600/70 dark:text-brand-300/70">
                                             Søk på navn eller nettadresse. Akkar finner tilgjengelige nyhetsstrømmer automatisk.
                                         </p>
-                                        <a
-                                            href="https://feedsearch.dev"
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="inline-block mt-1 text-[10px] text-gray-400 hover:text-brand-500"
-                                        >
-                                            powered by Feedsearch
-                                        </a>
 
                                         {feedSearchHistory.length > 0 && feedSearchResults.length === 0 && (
                                             <div className="mt-2 flex flex-wrap gap-1.5">

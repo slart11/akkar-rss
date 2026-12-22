@@ -1559,9 +1559,6 @@ video {
 }.hover\:bg-white:hover {
   --tw-bg-opacity: 1;
   background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1));
-}.hover\:text-brand-500:hover {
-  --tw-text-opacity: 1;
-  color: rgb(180 15 73 / var(--tw-text-opacity, 1));
 }.hover\:text-brand-600:hover {
   --tw-text-opacity: 1;
   color: rgb(152 13 62 / var(--tw-text-opacity, 1));

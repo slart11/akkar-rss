@@ -1,7 +1,7 @@
 const scope = new URL(self.registration.scope);
 const prefix = 'akkar-rss:' + scope.pathname + ':';
-const cacheName = prefix + '46';
-const assets = ['./','./index.html','./vendor.js?v=46','./styles.css?v=46','./app.js?v=46','./manifest.webmanifest',
+const cacheName = prefix + '47';
+const assets = ['./','./index.html','./vendor.js?v=46','./styles.css?v=47','./app.js?v=47','./manifest.webmanifest',
   ["./folder-wave-icon.png","./icon-192.png","./icon-512.png","./squid-avatar-icon.png","./anglerfish-light-on.png","./anglerfish-dark-off.png","./add-hook-icon.png?v=28","./new-folder-wave-icon.png?v=28","./rope-sliders-icon.png?v=33","./treasure-chest-open-icon.png?v=40","./filter-compass-icon.png?v=28","./search-spyglass-icon.png?v=28","./refresh-fish-icon.png?v=23","./trash-barrel-icon.png?v=29","./anchor-icon.png?v=36","./read-wave-check-icon.png?v=28","./share-bottle-icon.png?v=28","./conch-icon.png?v=27","./sea-urchin-icon.png?v=45"],
   './icon-512-any.png','./icon-192-any.png','./icon-512.png','./icon-192.png','./starfish-spinner.png','./fish-eye-hide-icon.png?v=30','./fish-eye-show-icon.png?v=30','./treasure-chest-icon.png?v=28','./treasure-chest-icon.png','./helm-icon.png'
 ].flat();
@@ -21,6 +21,11 @@ self.addEventListener('fetch',event=>{
   const req=event.request;
   if(req.method!=='GET') return;
   const u=new URL(req.url);
+  // Stop old, still-open tabs from forwarding URLs during the upgrade.
+  if(['api.allorigins.win','api.codetabs.com','corsproxy.io','api.rss2json.com','feedsearch.dev'].includes(u.hostname)){
+    event.respondWith(Response.error());
+    return;
+  }
   if(u.origin!==scope.origin) return;
   const home=req.mode==='navigate' && [scope.pathname,scope.pathname+'index.html'].includes(u.pathname);
   if(!home && !urls.has(u.href)) return;
