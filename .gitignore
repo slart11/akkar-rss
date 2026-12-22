@@ -1,3 +1,4 @@
 artikkelarkiv/
 backups/
 akkar_state*.json
+node_modules/

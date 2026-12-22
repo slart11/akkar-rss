@@ -1,37 +1,31 @@
-const CACHE_NAME = 'akkar-pwa-v45';
-const PRECACHE_ASSETS = ['./app.js?v=45', './icon-512-any.png', './icon-192-any.png', './icon-512.png', './icon-192.png', './starfish-spinner.png', './conch-icon.png?v=27', './treasure-chest-icon.png', './treasure-chest-open-icon.png?v=40', './squid-avatar-icon.png', './folder-wave-icon.png', './anglerfish-light-on.png', './anglerfish-dark-off.png', './refresh-fish-icon.png?v=23', './share-bottle-icon.png?v=28', './search-spyglass-icon.png?v=28', './add-hook-icon.png?v=28', './filter-compass-icon.png?v=28', './read-wave-check-icon.png?v=28', './new-folder-wave-icon.png?v=28', './trash-barrel-icon.png?v=29', './fish-eye-show-icon.png?v=30', './fish-eye-hide-icon.png?v=30', './rope-sliders-icon.png?v=33', './anchor-icon.png?v=36', './sea-urchin-icon.png?v=45', './manifest.webmanifest'];
-
-self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE_ASSETS)).catch(() => {})
-  );
-  self.skipWaiting();
-});
-
-self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    ).then(() => self.clients.claim())
-  );
-});
-
-self.addEventListener('fetch', (event) => {
-  const req = event.request;
-  if (req.method !== 'GET') return;
-  const url = new URL(req.url);
-  if (url.origin !== self.location.origin) return;
-
-  // Network-first so GitHub Pages updates appear immediately when online
-  event.respondWith(
-    fetch(req)
-      .then((res) => {
-        if (res && res.status === 200) {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy)).catch(() => {});
-        }
-        return res;
-      })
-      .catch(() => caches.match(req))
-  );
+const scope = new URL(self.registration.scope);
+const prefix = 'akkar-rss:' + scope.pathname + ':';
+const cacheName = prefix + '46';
+const assets = ['./','./index.html','./vendor.js?v=46','./styles.css?v=46','./app.js?v=46','./manifest.webmanifest',
+  ["./folder-wave-icon.png","./icon-192.png","./icon-512.png","./squid-avatar-icon.png","./anglerfish-light-on.png","./anglerfish-dark-off.png","./add-hook-icon.png?v=28","./new-folder-wave-icon.png?v=28","./rope-sliders-icon.png?v=33","./treasure-chest-open-icon.png?v=40","./filter-compass-icon.png?v=28","./search-spyglass-icon.png?v=28","./refresh-fish-icon.png?v=23","./trash-barrel-icon.png?v=29","./anchor-icon.png?v=36","./read-wave-check-icon.png?v=28","./share-bottle-icon.png?v=28","./conch-icon.png?v=27","./sea-urchin-icon.png?v=45"],
+  './icon-512-any.png','./icon-192-any.png','./icon-512.png','./icon-192.png','./starfish-spinner.png','./fish-eye-hide-icon.png?v=30','./fish-eye-show-icon.png?v=30','./treasure-chest-icon.png?v=28','./treasure-chest-icon.png','./helm-icon.png'
+].flat();
+const urls = new Set(assets.map(asset=>new URL(asset,scope).href));
+self.addEventListener('install',event=>event.waitUntil((async()=>{
+  const cache = await caches.open(cacheName);
+  await cache.addAll([...urls].map(url=>new Request(url,{cache:'reload'})));
+  await self.skipWaiting();
+})()));
+self.addEventListener('activate',event=>event.waitUntil((async()=>{
+  for(const key of await caches.keys()){
+    if((key.startsWith(prefix) && key!==cacheName) || /^akkar-pwa-v\d+$/.test(key)) await caches.delete(key);
+  }
+  await self.clients.claim();
+})()));
+self.addEventListener('fetch',event=>{
+  const req=event.request;
+  if(req.method!=='GET') return;
+  const u=new URL(req.url);
+  if(u.origin!==scope.origin) return;
+  const home=req.mode==='navigate' && [scope.pathname,scope.pathname+'index.html'].includes(u.pathname);
+  if(!home && !urls.has(u.href)) return;
+  event.respondWith((async()=>{
+    const cache=await caches.open(cacheName);
+    return (await cache.match(home?scope.href:req)) || fetch(req);
+  })());
 });

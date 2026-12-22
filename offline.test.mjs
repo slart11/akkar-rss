@@ -1,0 +1,65 @@
+import {chromium} from '@playwright/test';
+import http from 'node:http';
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+const server=http.createServer((req,res)=>{
+ const url=new URL(req.url,'http://localhost').pathname;
+ if(url==='/seed')return res.end('<html></html>');
+ const file=url==='/'?'index.html':url.slice(1);
+ if(!/^[\w.-]+$/.test(file)||!fs.existsSync(file)){res.writeHead(404);return res.end();}
+ res.setHeader('content-type',file.endsWith('.js')?'text/javascript':file.endsWith('.css')?'text/css':file.endsWith('.html')?'text/html':'image/png');
+ res.end(fs.readFileSync(file));
+}).listen(0,'127.0.0.1');
+const browser=await chromium.launch({executablePath:process.env.CHROME_PATH,headless:true});
+const ctx=await browser.newContext();
+const page=await ctx.newPage();
+const base='http://127.0.0.1:'+server.address().port;
+page.setDefaultTimeout(6000);
+page.on('pageerror',err=>console.log('ERROR',err.message));
+page.on('dialog',d=>d.accept());
+await ctx.route('**/*',route=>route.request().url().startsWith(base+'/')?route.continue():route.abort());
+try{
+await page.goto(base+'/seed');
+await page.evaluate(async()=>{
+ await caches.open('other-site');
+ await caches.open('akkar-pwa-v45');
+ const db=await new Promise(resolve=>{const q=indexedDB.open('akkar-rss-db',1);q.onupgradeneeded=()=>q.result.createObjectStore('state');q.onsuccess=()=>resolve(q.result)});
+ const a={title:'Offline test',url:'https://example.org/news',id:'abc',feedId:'abc',feedTitle:'Avis',summary:'Ingress',content:'<p>Ingress</p><p>'+('Ord '.repeat(100))+'SLUTTORD</p>',starred:true,read:false,pubDate:new Date().toISOString()};
+ db.transaction('state','readwrite').objectStore('state').put([a],'articles');
+ db.close();
+ for(const k of ['inoreader_20261124_merged','brark_feed_20261201_added','adressa_feed_20261201_added','minerva_100_imported_v1','open_external_browser'])localStorage.setItem('akkar_'+k,'1');
+ localStorage.akkar_open_external_browser='true';
+ localStorage.akkar_blocked_words='["vinter"]';
+ localStorage.akkar_folders_v3=JSON.stringify([{id:'f1',name:'Aviser',title:'Aviser',feeds:[{id:'abc',title:'Avis',url:'https://example.org/feed'}]}]);
+});
+await page.goto(base+'/');
+await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
+await page.waitForTimeout(800);
+const caches=await page.evaluate(()=>window.caches.keys());
+console.log(caches);assert(caches.includes('other-site')&&!caches.includes('akkar-pwa-v45'));
+const button=label=>page.locator('[aria-label="'+label+'"]:visible').first();
+await button('Innstillinger').click();
+const select=page.locator('select[aria-label="Sikkerhetskopi"]');
+await select.waitFor();
+const time=await select.inputValue();
+console.log('backup',time);
+await page.evaluate(()=>{localStorage.akkar_blocked_words='["sommer"]';localStorage.akkar_open_external_browser='false'});
+await ctx.setOffline(true);
+await page.reload();
+await button('Åpne Lagret').click();
+await page.locator('aside').getByText('Offline test',{exact:true}).last().click();
+await page.getByText(/SLUTTORD/).first().waitFor();
+console.log('offline RSS ok');
+await page.reload();
+await button('Innstillinger').click();
+await select.selectOption(time);
+await Promise.all([page.waitForEvent('load'),page.getByText('Gjenopprett',{exact:true}).click()]);
+await button('Innstillinger').waitFor();
+assert.equal(await page.evaluate(()=>localStorage.akkar_blocked_words),'["vinter"]');
+assert.equal(await page.evaluate(()=>localStorage.akkar_open_external_browser),'true');
+assert.equal(await page.evaluate(()=>Object.keys(JSON.parse(localStorage.akkar_read_urls_v1||'{}')).length),0);console.log('restore OK',await page.evaluate(()=>localStorage.akkar_read_urls_v1));
+await page.setViewportSize({width:390,height:780});
+await button('Åpne Lagret').click();
+await page.locator('aside').getByText('Offline test',{exact:true}).last().waitFor();
+console.log('mobile ok');
+}catch(e){console.log((await page.locator('body').innerText()).slice(-480));throw e}finally{await browser.close();server.close()}
